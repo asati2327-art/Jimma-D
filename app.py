@@ -19,21 +19,22 @@ KPIS = [
 
 STYLE = """
 <style>
-body{font-family:Arial,sans-serif;background:#f2f4f7;margin:0;padding:0}
-.header{background:#006233;color:white;padding:22px 15px;text-align:center;border-bottom:5px solid #FFC72C}
-.header h1{margin:0;font-size:24px}
-.header p{margin:5px 0 0;color:#FFC72C;font-weight:bold}
-.card{background:white;max-width:520px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
-input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#006233;color:white;border:none;border-radius:8px;font-size:17px;font-weight:bold}
-button:active{background:#004d27}
-label{font-weight:bold;color:#333;font-size:14px}
+body{font-family:Arial,sans-serif;background:#006233;margin:0;padding:0}
+.header{background:#004d27;color:white;padding:26px 15px;text-align:center;border-bottom:6px solid #FFC72C}
+.header h1{margin:0;font-size:26px;letter-spacing:1px}
+.header p{margin:6px 0 0;color:#FFC72C;font-weight:bold;font-size:15px}
+.card{background:#FFFFFF;max-width:540px;margin:18px auto;padding:22px;border-radius:16px;border:3px solid #FFC72C;box-shadow:0 6px 16px rgba(0,0,0,0.25)}
+input{width:100%;padding:14px;margin:8px 0;border:2px solid #006233;border-radius:10px;font-size:16px;box-sizing:border-box;background:#FFFDF0}
+button{width:100%;padding:15px;background:#FFC72C;color:#004d27;border:2px solid #004d27;border-radius:10px;font-size:18px;font-weight:bold}
+button:active{background:#006233;color:white}
+label{font-weight:bold;color:#004d27;font-size:14px}
 table{width:100%;border-collapse:collapse;background:white}
-th{background:#006233;color:white;padding:10px;text-align:left}
-td{padding:10px;border-bottom:1px solid #eee}
-.badge{display:inline-block;background:#FFF3CD;color:#856404;padding:8px 12px;border-radius:20px;font-weight:bold}
+th{background:#006233;color:#FFC72C;padding:11px;text-align:left}
+td{padding:11px;border-bottom:1px solid #FFE28A;color:#222}
+.badge{display:inline-block;background:#006233;color:#FFC72C;padding:9px 14px;border-radius:20px;font-weight:bold}
 .center{text-align:center}
 a{color:#006233;font-weight:bold}
+h2,h3{color:#004d27}
 </style>
 """
 
