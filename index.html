@@ -1,44 +1,30 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bunna Bank Grand - All Levels</title>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunna Bank Jimma</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:sans-serif;background:#fff8f0}
-.top{background:#7a1f2b;color:white;padding:12px;text-align:center}
-.header{background:white;text-align:center;padding:20px}
-.header img{width:260px;max-width:90%}
-.nav{background:#7a1f2b;display:flex;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}
-.nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
-.hero{background:linear-gradient(135deg,#7a1f2b,#b8860b);color:white;text-align:center;padding:35px 20px}
-.hero h1{font-size:30px}
-.hero button{background:white;color:#7a1f2b;border:none;padding:13px 28px;border-radius:30px;font-weight:bold;margin-top:12px;font-size:16px}
-.section{padding:20px}
-.section h2{text-align:center;color:#7a1f2b;margin-bottom:12px}
-.level{background:white;border-radius:15px;padding:20px;margin:12px 0;box-shadow:0 4px 15px #ddd;border-left:6px solid #b8860b}
-.level h3{color:#7a1f2b}
-.level p{margin:6px 0;color:#555}
-.level button{background:#7a1f2b;color:white;border:none;padding:10px 20px;border-radius:8px;margin-top:8px}
-.login{background:white;border-radius:15px;padding:25px;margin:20px;box-shadow:0 4px 20px #ccc;border:2px solid #b8860b;text-align:center}
-.login input,.login select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-.login button{background:#7a1f2b;color:white;border:none;padding:14px;width:100%;border-radius:8px;font-size:18px;font-weight:bold}
-.footer{background:#222;color:white;text-align:center;padding:20px}
-</style>
-</head>
-<body>
-<div class="top">☕ Bank of the Visionaries! | Bunna Bank Grand Jimma</div>
-<div class="header"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><p><b>BUNNA BANK - GRAND BRANCH JIMMA</b></p></div>
-<div class="nav"><a href="#">Home</a><a href="#levels">Levels</a><a href="#login">Login</a><a href="#">Contact</a></div>
-<div class="hero"><h1>🏦 Bunna Bank Grand</h1><p>All Levels - One Bank - One Vision</p><button onclick="document.getElementById('login').scrollIntoView()">Login Now →</button></div>
+body{font-family:sans-serif;background:#f5f0eb;margin:0;text-align:center}
+.h{background:#7a1f2b;color:white;padding:25px}
+.h img{width:200px;background:white;border-radius:12px;padding:8px}
+.card{background:white;margin:20px;padding:20px;border-radius:15px}
+input{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:10px}
+.btn{background:#7a1f2b;color:white;border:none;padding:13px;width:92%;border-radius:10px;font-size:16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.b{background:white;border-radius:15px;padding:20px}
+.b h1{color:#7a1f2b;margin:0}
+.t{background:white;margin:15px;border-radius:15px;padding:15px;text-align:left}
+.r{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
+#dash{display:none}
+</style></head><body>
 
-<div class="section" id="levels">
-<h2>🏛️ Our Levels - Staff Structure</h2>
+<div class="h"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><h2>🏦 Bunna Bank - Jimma Branch</h2><p>Branch Management System</p></div>
 
-<div class="level"><h3>👑 1. MANAGER LEVEL</h3><p><b>Branch Manager:</b> Controls all branch, approves loans, reports to District.</p><p>📞 Manager Office: Jimma Grand Branch</p><button onclick="alert('Manager Dashboard - Full Control')">Manager Login →</button></div>
+<div id="login" class="card">
+<h3>🔐 Staff Login</h3>
+<input placeholder="Username"><br>
+<input type="password" placeholder="Password"><br>
+<button class="btn" onclick="document.getElementById('login').style.display='none';document.getElementById('dash').style.display='block'">Login → Dashboard</button>
+<p>Demo: any username / password works</p>
+</div>
 
-<div class="level"><h3>🏢 2. BRANCH LEVEL</h3><p><b>Branch Staff:</b> Customer Service, Cashiers, Account Opening.</p><p>📍 Location: Jimma Grand Branch - Main Road</p><button onclick="alert('Branch Dashboard')">Branch Login →</button></div>
-
-<div class="level"><h3>🗺️ 3. DISTRICT LEVEL</h3><p><b>District Office:</b> Supervises all Jimma District Branches.</p><p>📍 Location: Jimma District Office</p><button onclick="alert('District Dashboard - All Branches')">District Login →</button></div>
-
-<div class="level"><h3>👥 4. STAFF LEVEL</h3><p><b>All Staff:</b> Tellers, Officers, Guards, Clean
+<div id="dash">
+<div style="background:#7a1f2b;color:white;padding:15
