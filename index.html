@@ -2,20 +2,38 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jimma-D</title>
+<title>Jimma-D - Beautiful Jimma</title>
 <style>
-body{font-family:sans-serif;text-align:center;padding:20px;background:#f0f8ff}
-h1{color:#1a73e8}
-.card{background:white;padding:20px;border-radius:15px;margin:15px;box-shadow:0 2px 10px #ccc}
-button{background:#1a73e8;color:white;border:none;padding:12px 25px;border-radius:8px;font-size:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif}
+.hero{background:linear-gradient(135deg,#1a73e8,#00c853);color:white;text-align:center;padding:50px 20px}
+.hero h1{font-size:42px}
+.hero p{font-size:18px;margin:10px}
+.hero button{background:white;color:#1a73e8;border:none;padding:14px 30px;border-radius:30px;font-size:18px;font-weight:bold;margin-top:15px}
+.photos{display:flex;gap:10px;padding:15px;overflow-x:auto}
+.photos img{width:250px;height:180px;object-fit:cover;border-radius:15px}
+.cards{padding:20px}
+.card{background:white;border-radius:15px;padding:20px;margin:10px 0;box-shadow:0 4px 15px #ddd;text-align:center}
+.card h2{color:#1a73e8}
+.footer{background:#222;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<h1>Welcome to Jimma-D</h1>
-<div class="card">
-<h2>Hello Jimma!</h2>
-<p>Your website is working.</p>
-<button onclick="alert('Welcome to Jimma-D!')">Click Me</button>
+<div class="hero">
+<h1>🌿 Welcome to Jimma-D</h1>
+<p>Beautiful Jimma - Coffee Capital of Ethiopia ☕</p>
+<button onclick="alert('Welcome to Jimma!')">Explore Jimma →</button>
 </div>
+<div class="photos">
+<img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500">
+<img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500">
+</div>
+<div class="cards">
+<div class="card"><h2>☕ Famous Coffee</h2><p>Jimma is birthplace of coffee. Best coffee in the world!</p></div>
+<div class="card"><h2>🌳 Green Nature</h2><p>Beautiful forests, mountains and fresh air.</p></div>
+<div class="card"><h2>🏛️ Culture</h2><p>Rich Oromo culture, history and hospitality.</p></div>
+</div>
+<div class="footer"><p>Made with ❤️ in Jimma | Jimma-D 2026</p></div>
 </body>
 </html>
