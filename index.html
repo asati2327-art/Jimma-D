@@ -2,38 +2,43 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jimma-D - Beautiful Jimma</title>
+<title>Bunna Bank Grand - All Levels</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:sans-serif}
-.hero{background:linear-gradient(135deg,#1a73e8,#00c853);color:white;text-align:center;padding:50px 20px}
-.hero h1{font-size:42px}
-.hero p{font-size:18px;margin:10px}
-.hero button{background:white;color:#1a73e8;border:none;padding:14px 30px;border-radius:30px;font-size:18px;font-weight:bold;margin-top:15px}
-.photos{display:flex;gap:10px;padding:15px;overflow-x:auto}
-.photos img{width:250px;height:180px;object-fit:cover;border-radius:15px}
-.cards{padding:20px}
-.card{background:white;border-radius:15px;padding:20px;margin:10px 0;box-shadow:0 4px 15px #ddd;text-align:center}
-.card h2{color:#1a73e8}
+body{font-family:sans-serif;background:#fff8f0}
+.top{background:#7a1f2b;color:white;padding:12px;text-align:center}
+.header{background:white;text-align:center;padding:20px}
+.header img{width:260px;max-width:90%}
+.nav{background:#7a1f2b;display:flex;justify-content:center;gap:12px;padding:12px;flex-wrap:wrap}
+.nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{background:linear-gradient(135deg,#7a1f2b,#b8860b);color:white;text-align:center;padding:35px 20px}
+.hero h1{font-size:30px}
+.hero button{background:white;color:#7a1f2b;border:none;padding:13px 28px;border-radius:30px;font-weight:bold;margin-top:12px;font-size:16px}
+.section{padding:20px}
+.section h2{text-align:center;color:#7a1f2b;margin-bottom:12px}
+.level{background:white;border-radius:15px;padding:20px;margin:12px 0;box-shadow:0 4px 15px #ddd;border-left:6px solid #b8860b}
+.level h3{color:#7a1f2b}
+.level p{margin:6px 0;color:#555}
+.level button{background:#7a1f2b;color:white;border:none;padding:10px 20px;border-radius:8px;margin-top:8px}
+.login{background:white;border-radius:15px;padding:25px;margin:20px;box-shadow:0 4px 20px #ccc;border:2px solid #b8860b;text-align:center}
+.login input,.login select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.login button{background:#7a1f2b;color:white;border:none;padding:14px;width:100%;border-radius:8px;font-size:18px;font-weight:bold}
 .footer{background:#222;color:white;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<div class="hero">
-<h1>🌿 Welcome to Jimma-D</h1>
-<p>Beautiful Jimma - Coffee Capital of Ethiopia ☕</p>
-<button onclick="alert('Welcome to Jimma!')">Explore Jimma →</button>
-</div>
-<div class="photos">
-<img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500">
-<img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500">
-<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500">
-</div>
-<div class="cards">
-<div class="card"><h2>☕ Famous Coffee</h2><p>Jimma is birthplace of coffee. Best coffee in the world!</p></div>
-<div class="card"><h2>🌳 Green Nature</h2><p>Beautiful forests, mountains and fresh air.</p></div>
-<div class="card"><h2>🏛️ Culture</h2><p>Rich Oromo culture, history and hospitality.</p></div>
-</div>
-<div class="footer"><p>Made with ❤️ in Jimma | Jimma-D 2026</p></div>
-</body>
-</html>
+<div class="top">☕ Bank of the Visionaries! | Bunna Bank Grand Jimma</div>
+<div class="header"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><p><b>BUNNA BANK - GRAND BRANCH JIMMA</b></p></div>
+<div class="nav"><a href="#">Home</a><a href="#levels">Levels</a><a href="#login">Login</a><a href="#">Contact</a></div>
+<div class="hero"><h1>🏦 Bunna Bank Grand</h1><p>All Levels - One Bank - One Vision</p><button onclick="document.getElementById('login').scrollIntoView()">Login Now →</button></div>
+
+<div class="section" id="levels">
+<h2>🏛️ Our Levels - Staff Structure</h2>
+
+<div class="level"><h3>👑 1. MANAGER LEVEL</h3><p><b>Branch Manager:</b> Controls all branch, approves loans, reports to District.</p><p>📞 Manager Office: Jimma Grand Branch</p><button onclick="alert('Manager Dashboard - Full Control')">Manager Login →</button></div>
+
+<div class="level"><h3>🏢 2. BRANCH LEVEL</h3><p><b>Branch Staff:</b> Customer Service, Cashiers, Account Opening.</p><p>📍 Location: Jimma Grand Branch - Main Road</p><button onclick="alert('Branch Dashboard')">Branch Login →</button></div>
+
+<div class="level"><h3>🗺️ 3. DISTRICT LEVEL</h3><p><b>District Office:</b> Supervises all Jimma District Branches.</p><p>📍 Location: Jimma District Office</p><button onclick="alert('District Dashboard - All Branches')">District Login →</button></div>
+
+<div class="level"><h3>👥 4. STAFF LEVEL</h3><p><b>All Staff:</b> Tellers, Officers, Guards, Clean
