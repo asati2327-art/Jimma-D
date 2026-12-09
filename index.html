@@ -1,46 +1,66 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bunna Bank - Jimma District</title>
+<title>Jimma District Performance</title>
 <style>
-body{font-family:sans-serif;background:#f5f0eb;margin:0;text-align:center}
-.h{background:#7a1f2b;color:white;padding:25px}
-.h img{width:200px;background:white;border-radius:12px;padding:8px}
-.card{background:white;margin:20px;padding:20px;border-radius:15px}
+body{font-family:sans-serif;background:#f5f0eb;margin:0}
+.h{background:#7a1f2b;color:white;padding:20px;text-align:center}
+.h img{width:180px;background:white;border-radius:12px;padding:8px}
+.card{background:white;margin:12px;padding:16px;border-radius:15px}
 input{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:10px}
 .btn{background:#7a1f2b;color:white;border:none;padding:13px;width:92%;border-radius:10px;font-size:16px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.b{background:white;border-radius:15px;padding:20px}
-.b h1{color:#7a1f2b;margin:0}
-.t{background:white;margin:15px;border-radius:15px;padding:15px;text-align:left}
-.r{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.b{background:white;border-radius:15px;padding:16px;text-align:center}
+.b h1{color:#7a1f2b;margin:0;font-size:24px}
+.b p{margin:5px 0 0;font-size:13px}
+.t{background:white;margin:12px;border-radius:15px;padding:15px}
+.r{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #eee;font-size:14px}
+.bar{background:#eee;height:10px;border-radius:10px;margin:5px 0}
+.fill{background:#7a1f2b;height:10px;border-radius:10px}
 #dash{display:none}
 </style></head><body>
 
-<div class="h"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><h2>🏦 Bunna Bank - Jimma District</h2><p>Jimma District Management System</p></div>
+<div class="h"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><h2>🏦 Welcome to District Performance Management System</h2><p>Bunna Bank - Jimma District | Best District</p></div>
 
-<div id="login" class="card">
+<div id="login" class="card" style="text-align:center">
 <h3>🔐 District Login</h3>
 <input placeholder="Username"><br>
 <input type="password" placeholder="Password"><br>
-<button class="btn" onclick="document.getElementById('login').style.display='none';document.getElementById('dash').style.display='block'">Login → District Dashboard</button>
-<p>Demo: any username / password works</p>
+<button class="btn" onclick="document.getElementById('login').style.display='none';document.getElementById('dash').style.display='block'">Login → Dashboard</button>
+<p>All Branch Staff Can Login With Phone</p>
 </div>
 
 <div id="dash">
-<div style="background:#7a1f2b;color:white;padding:15px"><h2>📊 Jimma District Dashboard</h2><p>Welcome, District Manager | Jimma District - Best District!</p></div>
+<div style="background:#7a1f2b;color:white;padding:15px;text-align:center"><h2>📊 Jimma District Dashboard</h2><p>District Director | Jimma District</p></div>
+
 <div class="g">
-<div class="b"><h1>45</h1><p>👥 Total Staff in District</p></div>
-<div class="b"><h1>12</h1><p>🏢 Branches in District</p></div>
-<div class="b"><h1>8,450</h1><p>👤 Customers in District</p></div>
-<div class="b"><h1>25M</h1><p>💰 Total Birr - District</p></div>
-</div>
-<div class="t"><h3>🏛️ Jimma District Levels</h3>
-<div class="r"><span>👑 District Manager</span><b>Jimma District</b></div>
-<div class="r"><span>🏢 Branches Under District</span><b>12 Branches</b></div>
-<div class="r"><span>🗺️ Sub-Districts</span><b>3 Sub-Districts</b></div>
-<div class="r"><span>👥 Staff in District</span><b>45 Staff</b></div>
-</div>
-<button class="btn" onclick="document.getElementById('dash').style.display='none';document.getElementById('login').style.display='block'">⬅ Logout</button>
+<div class="b"><h1>12</h1><p>🏢 Branches</p></div>
+<div class="b"><h1>72</h1><p>👥 Total Staff</p></div>
+<div class="b"><h1>250K+</h1><p>👤 Customers (Est.)</p></div>
+<div class="b"><h1>1.9B</h1><p>💰 Deposit Birr (Est.)</p></div>
 </div>
 
+<div class="t"><h3>🏛️ District Structure</h3>
+<div class="r"><span>👑 District Director</span><b>1 - Jimma District</b></div>
+<div class="r"><span>🏢 Branches Under District</span><b>12 Branches</b></div>
+<div class="r"><span>⭐ 2 Big Branches</span><b>8 Staff Each</b></div>
+<div class="r"><span>👥 Other 10 Branches</span><b>5-6 Staff Each</b></div>
+</div>
+
+<div class="t"><h3>🎯 District Target Performance</h3>
+<p><b>Deposit Target: 2.2B</b> - Achieved 1.9B (86%)</p><div class="bar"><div class="fill" style="width:86%"></div></div>
+<p><b>Customer Target: 300K</b> - Achieved 250K (83%)</p><div class="bar"><div class="fill" style="width:83%"></div></div>
+<p><b>Loan Target: 1.5B</b> - Achieved 1.2B (80%)</p><div class="bar"><div class="fill" style="width:80%"></div></div>
+</div>
+
+<div class="t"><h3>🏢 Branch Performance</h3>
+<div class="r"><span>Jimma Main Branch - 8 Staff</span><b>95% ✅</b></div>
+<div class="r"><span>Agaro Branch - 8 Staff</span><b>92% ✅</b></div>
+<div class="r"><span>Serbo Branch - 6 Staff</span><b>88%</b></div>
+<div class="r"><span>Shebe Branch - 6 Staff</span><b>85%</b></div>
+<div class="r"><span>Yebu Branch - 6 Staff</span><b>82%</b></div>
+<div class="r"><span>Other 7 Branches - 5-6 Staff</span><b>75-80%</b></div>
+</div>
+
+<div style="text-align:center"><button class="btn" onclick="document.getElementById('dash').style.display='none';document.getElementById('login').style.display='block'">⬅ Logout</button><br><br></div>
+</div>
 </body></html>
