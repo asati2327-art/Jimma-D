@@ -1,52 +1,13 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JIMMA DISTRICT DAILY ACTIVITY & PERFORMANCE MANAGEMENT</title>
-<style>body{font-family:Arial;margin:0;background:#f4f4f4}.top{background:#4A0E0E;color:#fff;text-align:center;padding:25px 10px 15px}.top img{width:90px;height:90px;background:#fff;border-radius:50%;padding:8px;display:block;margin:0 auto}.top h1{margin:8px 0;font-size:22px;line-height:1.3}.box{background:#fff;margin:10px;padding:12px;border-radius:10px}input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#4A0E0E;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#4A0E0E;color:#fff}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi div{background:#FFF8E1;border:1px solid #C9A227;padding:10px;border-radius:8px;text-align:center;font-size:13px}</style></head>
+<title>JIMMA DISTRICT</title>
+<style>body{font-family:Arial;margin:0;background:#f4f4f4}.top{background:#4A0E0E;color:#fff;text-align:center;padding:20px}.top img{width:90px;height:90px;background:#fff;border-radius:50%;padding:8px}.box{background:#fff;margin:10px;padding:12px;border-radius:10px}input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}button{background:#4A0E0E;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#4A0E0E;color:#fff}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi div{background:#FFF8E1;padding:10px;border-radius:8px;text-align:center}</style></head>
 <body>
-<div id="login" style="background:#4A0E0E;color:#fff;text-align:center;padding:40px 15px;min-height:100vh">
+<div id="login" style="background:#4A0E0E;color:#fff;text-align:center;padding:30px 15px;min-height:100vh">
 <img src="IMG_20261210_085934_932.jpg" style="width:100px;height:100px;background:#fff;border-radius:50%;padding:8px">
 <h2>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h2>
-<select id="level"><option value="staff">STAFF LEVEL</option><option value="branch">BRANCH LEVEL</option><option value="district">DISTRICT LEVEL</option><option value="director">MANAGER / DIRECTOR LEVEL</option></select>
+<select id="level"><option value="district">DISTRICT DIRECTOR</option><option value="director">MANAGER / DIRECTOR</option><option value="branch">BRANCH MANAGER</option><option value="staff">BRANCH STAFF</option></select>
 <input id="pass" type="password" placeholder="Enter Password">
-<button onclick="login()" style="background:#C9A227;color:#000">LOGIN</button><p id="err" style="color:yellow"></p>
-<p style="font-size:12px">Staff: 2121 | Branch: 2222<br>District: 2323 | Manager: 1212</p></div>
-<div id="app" style="display:none">
-<div class="top"><img src="IMG_20261210_085934_932.jpg"><h1>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE MANAGEMENT APP</h1><p id="who">2026/27 FY • 23 Branches</p></div>
-<div class="box"><h3>📊 KPI - ALL 7 KPIs</h3><div class="kpi">
-<div><b>💰 Deposit</b><br><span id="k_deposit">0</span></div>
-<div><b>👥 Customer Base</b><br><span id="k_customer">0</span></div>
-<div><b>🕌 IFB</b><br><span id="k_ifb">0</span></div>
-<div><b>🏦 Incoming RTGS</b><br><span id="k_rtgs">0</span></div>
-<div><b>📱 DFS Disbursement</b><br><span id="k_dfsd">0</span></div>
-<div><b>💳 DFS Collection</b><br><span id="k_dfsc">0</span></div>
-<div><b>💵 FCY</b><br><span id="k_fcy">0</span></div>
-<div><b>📈 Total Performance</b><br><span id="k_total">0%</span></div></div></div>
-<div class="box"><h3>➕ Add Record - ALL IN ONE</h3>
-<input id="date" type="date">
-<select id="branch"><option>Jimma Branch</option><option>Agaro Branch</option><option>Bedele Branch</option><option>Limmu Branch</option><option>Others - 23 Branches</option></select>
-<select id="kpi"><option>Deposit</option><option>Customer Base</option><option>IFB</option><option>Incoming RTGS</option><option>DFS Disbursement</option><option>DFS Collection</option><option>FCY</option></select>
-<input id="target" type="number" placeholder="KPI Target"><input id="actual" type="number" placeholder="Actual"><input id="accounts" type="number" placeholder="Accounts / Customer Base">
-<button onclick="add()">✅ SAVE RECORD</button></div>
-<div class="box"><h3>📊 <span id="viewTitle">ALL RECORDS</span></h3>
-<table><thead><tr><th>Date</th><th>Branch</th><th>KPI</th><th>Target</th><th>Actual</th><th>%</th><th>Acc</th></tr></thead><tbody id="rows"></tbody></table>
-<p id="total" style="font-weight:bold;text-align:center"></p>
-<button onclick="exportCSV()">📥 Export Excel</button>
-<button onclick="clearAll()" style="background:#999;margin-top:8px">Clear All - Manager Only</button></div>
-</div>
-<script>
-let ROLE='';let data=JSON.parse(localStorage.getItem('jimma_all')||'[]');
-function login(){let l=document.getElementById('level').value;let p=document.getElementById('pass').value.trim();let pw={staff:'2121',branch:'2222',district:'2323',director:'1212'};
-if(p!==pw[l]){document.getElementById('err').innerText='Wrong Password! You selected '+l.toUpperCase()+' - Try '+pw[l];return;}
-ROLE=l;document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';
-document.getElementById('who').innerText=l.toUpperCase()+' LEVEL • 2026/27 FY • 23 Branches';
-document.getElementById('viewTitle').innerText=(l==='district'||l==='director')?'DISTRICT TOTAL - ALL 23 BRANCHES':'BRANCH TOTAL - YOUR BRANCH ONLY';render();}
-function render(){let rows=data;if(ROLE==='branch'||ROLE==='staff'){rows=data.filter(r=>r.branch===document.getElementById('branch').value);}
-let tT=0,tA=0,tAcc=0;let s={Deposit:0,'Customer Base':0,IFB:0,'Incoming RTGS':0,'DFS Disbursement':0,'DFS Collection':0,FCY:0};
-rows.forEach(r=>{tT+=+r.target;tA+=+r.actual;tAcc+=+r.accounts;if(s[r.kpi]!==undefined)s[r.kpi]+= +r.actual;});
-document.getElementById('rows').innerHTML=rows.map(r=>{let p=r.target?Math.round(r.actual/r.target*100):0;return `<tr><td>${r.date}</td><td>${r.branch}</td><td>${r.kpi}</td><td>${(+r.target).toLocaleString()}</td><td>${(+r.actual).toLocaleString()}</td><td>${p}%</td><td>${r.accounts}</td></tr>`}).join('');
-document.getElementById('total').innerText=(ROLE==='district'||ROLE==='director'?'DISTRICT TOTAL: ':'BRANCH TOTAL: ')+`Target ${tT.toLocaleString()} | Actual ${tA.toLocaleString()} | ${tT?Math.round(tA/tT*100):0}% | Accounts ${tAcc}`;
-document.getElementById('k_deposit').innerText=s['Deposit'].toLocaleString();document.getElementById('k_customer').innerText=tAcc.toLocaleString();document.getElementById('k_ifb').innerText=s['IFB'].toLocaleString();document.getElementById('k_rtgs').innerText=s['Incoming RTGS'].toLocaleString();document.getElementById('k_dfsd').innerText=s['DFS Disbursement'].toLocaleString();document.getElementById('k_dfsc').innerText=s['DFS Collection'].toLocaleString();document.getElementById('k_fcy').innerText=s['FCY'].toLocaleString();document.getElementById('k_total').innerText=(tT?Math.round(tA/tT*100):0)+'%';}
-function add(){let r={date:date.value,branch:branch.value,kpi:kpi.value,target:target.value||0,actual:actual.value||0,accounts:accounts.value||0};if(!r.date)return alert('Add Date');data.push(r);localStorage.setItem('jimma_all',JSON.stringify(data));render();alert('Saved!');}
-function exportCSV(){if(ROLE==='staff'){alert('Staff cannot Export');return;}let csv='Date,Branch,KPI,Target,Actual,%,Accounts\n'+data.map(r=>`${r.date},${r.branch},${r.kpi},${r.target},${r.actual},${r.target?Math.round(r.actual/r.target*100):0},${r.accounts}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='JIMMA_ALL_IN_ONE.csv';a.click();}
-function clearAll(){if(ROLE!=='director'){alert('Manager Only!');return;}if(confirm('Clear all?')){data=[];localStorage.removeItem('jimma_all');render();}}
-document.getElementById('date').valueAsDate=new Date();
-</script></body></html>
+<input id="loginName" type="text" placeholder="Full Name (Branch Users)" style="display:none">
+<button onclick="login()" style="background:#C9A227;color:#000">LOGIN</button>
+<button onclick="showReg()" style="background:#fff;color:#4A0E0E;margin-top:8px">REGISTER - New Branch User</button>
+<p id="err" style="color:yellow"></p><p style="font
