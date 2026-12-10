@@ -5,10 +5,10 @@
 <div id="login" style="background:#4A0E0E;color:#fff;text-align:center;padding:40px 15px;min-height:100vh">
 <img src="IMG_20261210_085934_932.jpg" style="width:100px;height:100px;background:#fff;border-radius:50%;padding:8px">
 <h2>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h2>
-<select id="level"><option value="staff">STAFF LEVEL</option><option value="branch">BRANCH LEVEL</option><option value="district">DISTRICT LEVEL</option><option value="director">DIRECTOR / DIRECT LEVEL</option></select>
+<select id="level"><option value="staff">STAFF LEVEL</option><option value="branch">BRANCH LEVEL</option><option value="district">DISTRICT LEVEL</option><option value="director">MANAGER / DIRECTOR LEVEL</option></select>
 <input id="pass" type="password" placeholder="Enter Password">
 <button onclick="login()" style="background:#C9A227;color:#000">LOGIN</button><p id="err" style="color:yellow"></p>
-<p style="font-size:12px">Staff: staff123 | Branch: branch123<br>District: district123 | Director: director123</p></div>
+<p style="font-size:12px">Staff: 2121 | Branch: 2222<br>District: 2323 | Manager: 1212</p></div>
 <div id="app" style="display:none">
 <div class="top"><img src="IMG_20261210_085934_932.jpg"><h1>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE MANAGEMENT APP</h1><p id="who">2026/27 FY • 23 Branches</p></div>
 <div class="box"><h3>📊 KPI - ALL 7 KPIs</h3><div class="kpi">
@@ -30,11 +30,11 @@
 <table><thead><tr><th>Date</th><th>Branch</th><th>KPI</th><th>Target</th><th>Actual</th><th>%</th><th>Acc</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="total" style="font-weight:bold;text-align:center"></p>
 <button onclick="exportCSV()">📥 Export Excel</button>
-<button onclick="clearAll()" style="background:#999;margin-top:8px">Clear All - Director Only</button></div>
+<button onclick="clearAll()" style="background:#999;margin-top:8px">Clear All - Manager Only</button></div>
 </div>
 <script>
 let ROLE='';let data=JSON.parse(localStorage.getItem('jimma_all')||'[]');
-function login(){let l=document.getElementById('level').value;let p=document.getElementById('pass').value.trim().toLowerCase();let pw={staff:'staff123',branch:'branch123',district:'district123',director:'director123'};
+function login(){let l=document.getElementById('level').value;let p=document.getElementById('pass').value.trim();let pw={staff:'2121',branch:'2222',district:'2323',director:'1212'};
 if(p!==pw[l]){document.getElementById('err').innerText='Wrong Password! You selected '+l.toUpperCase()+' - Try '+pw[l];return;}
 ROLE=l;document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';
 document.getElementById('who').innerText=l.toUpperCase()+' LEVEL • 2026/27 FY • 23 Branches';
@@ -47,6 +47,6 @@ document.getElementById('total').innerText=(ROLE==='district'||ROLE==='director'
 document.getElementById('k_deposit').innerText=s['Deposit'].toLocaleString();document.getElementById('k_customer').innerText=tAcc.toLocaleString();document.getElementById('k_ifb').innerText=s['IFB'].toLocaleString();document.getElementById('k_rtgs').innerText=s['Incoming RTGS'].toLocaleString();document.getElementById('k_dfsd').innerText=s['DFS Disbursement'].toLocaleString();document.getElementById('k_dfsc').innerText=s['DFS Collection'].toLocaleString();document.getElementById('k_fcy').innerText=s['FCY'].toLocaleString();document.getElementById('k_total').innerText=(tT?Math.round(tA/tT*100):0)+'%';}
 function add(){let r={date:date.value,branch:branch.value,kpi:kpi.value,target:target.value||0,actual:actual.value||0,accounts:accounts.value||0};if(!r.date)return alert('Add Date');data.push(r);localStorage.setItem('jimma_all',JSON.stringify(data));render();alert('Saved!');}
 function exportCSV(){if(ROLE==='staff'){alert('Staff cannot Export');return;}let csv='Date,Branch,KPI,Target,Actual,%,Accounts\n'+data.map(r=>`${r.date},${r.branch},${r.kpi},${r.target},${r.actual},${r.target?Math.round(r.actual/r.target*100):0},${r.accounts}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='JIMMA_ALL_IN_ONE.csv';a.click();}
-function clearAll(){if(ROLE!=='director'){alert('Director Only!');return;}if(confirm('Clear all?')){data=[];localStorage.removeItem('jimma_all');render();}}
+function clearAll(){if(ROLE!=='director'){alert('Manager Only!');return;}if(confirm('Clear all?')){data=[];localStorage.removeItem('jimma_all');render();}}
 document.getElementById('date').valueAsDate=new Date();
 </script></body></html>
