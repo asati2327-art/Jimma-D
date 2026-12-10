@@ -16,7 +16,6 @@ table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;pa
 </style></head>
 <body>
 <div class="header"><img src="logo.png"><h1>BUNNA BANK</h1><p>957 JIMMA DISTRICT-II • 2026/27 FY • Bank of the Visionaries!</p></div>
-
 <div class="card" id="loginCard">
 <h2 class="center">Welcome 👋 Please Login</h2>
 <label>Your Level</label>
@@ -29,7 +28,6 @@ table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;pa
 <p class="center" style="font-size:13px;color:#666">Staff: 2121 • Manager: 1212 • Director: 2323<br>District Total: Deposit 904,285,911 • Accounts 25,008</p>
 <p id="err" class="center weak"></p>
 </div>
-
 <div class="card hide" id="staffCard">
 <h2>👤 STAFF — <span id="sName"></span> • <span id="sBranch"></span></h2>
 <span class="badge">MY BRANCH ONLY • MY CASCADED TARGET = Branch ÷ 5</span>
@@ -41,7 +39,6 @@ table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;pa
 <button onclick="alert('✅ Sent to Branch Manager!')">SEND TO MANAGER ✅</button>
 <button class="btn-gold" onclick="logout()">Logout</button>
 </div>
-
 <div class="card hide" id="managerCard">
 <h2>🏢 BRANCH MANAGER — <span id="mName"></span> • <span id="mBranch"></span></h2>
 <span class="badge">MY BRANCH ONLY • 5 STAFF</span>
@@ -53,7 +50,6 @@ table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;pa
 <button class="btn-gold" onclick="exportExcel()">⬇️ DOWNLOAD MY BRANCH REPORT - EXCEL</button>
 <button class="btn-gold" onclick="logout()">Logout</button>
 </div>
-
 <div class="card hide" id="directorCard">
 <h2>👑 DISTRICT DIRECTOR — <span id="dName"></span> • ALL 23 BRANCHES</h2>
 <span class="badge">TOTAL: Deposit 904,285,911 • Accounts 25,008</span>
@@ -65,7 +61,6 @@ table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;pa
 <button class="btn-gold" onclick="exportExcel()">⬇️ DOWNLOAD FULL DISTRICT REPORT - EXCEL</button>
 <button class="btn-gold" onclick="logout()">Logout</button>
 </div>
-
 <script>
 var DATA={
 "JIMMA":{dep:56900000,sav:44460360,dem:7439640,ifb:5000000,acc:1054,accSav:692,accDem:12,accIfb:350},
@@ -94,25 +89,26 @@ var DATA={
 };
 function fmt(n){return n.toLocaleString();}
 function login(){
-  var lv=document.getElementById('level').value; var nm=document.getElementById('name').value.trim();
-  var br=document.getElementById('branch').value; var pw=document.getElementById('pw').value.trim(); var ok=false;
-  if(lv==='STAFF'&&pw==='2121')ok=true; if(lv==='MANAGER'&&pw==='1212')ok=true; if(lv==='DIRECTOR'&&pw==='2323')ok=true;
-  if(!nm){document.getElementById('err').innerText='Please type your Name';return;}
-  if(!ok){document.getElementById('err').innerText='❌ Wrong Password for '+lv;return;}
-  document.getElementById('loginCard').classList.add('hide');
-  if(lv==='STAFF'){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm.toUpperCase();document.getElementById('sBranch').innerText=br;
-    var t=DATA[br]; document.getElementById('sTarget').innerHTML='<b>🎯 MY CASCADED TARGET (Branch ÷ 5 Staff):</b><br>Deposit: '+fmt(Math.round(t.dep/5))+' Birr (Branch: '+fmt(t.dep)+')<br>Saving: '+fmt(Math.round(t.sav/5))+' | Demand: '+fmt(Math.round(t.dem/5))+' | IFB: '+fmt(Math.round(t.ifb/5))+'<br>Accounts: '+Math.ceil(t.acc/5)+' (Branch: '+t.acc+')<br>Acc Saving: '+Math.ceil(t.accSav/5)+' | Demand: '+Math.ceil(t.accDem/5)+' | IFB: '+Math.ceil(t.accIfb/5);}
-  if(lv==='MANAGER'){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm.toUpperCase();document.getElementById('mBranch').innerText=br;
-    var t2=DATA[br]; document.getElementById('mTarget').innerHTML='<b>🎯 '+br+' BRANCH TARGET 2026/27:</b><br>Deposit Total: '+fmt(t2.dep)+' | Saving: '+fmt(t2.sav)+' | Demand: '+fmt(t2.dem)+' | IFB: '+fmt(t2.ifb)+'<br>Accounts Total: '+t2.acc+' | Saving: '+t2.accSav+' | Demand: '+t2.accDem+' | IFB: '+t2.accIfb+'<br>Each of 5 Staff: Deposit '+fmt(Math.round(t2.dep/5))+' | Accounts '+Math.ceil(t2.acc/5);}
-  if(lv==='DIRECTOR'){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm.toUpperCase();
-    var h='<table><tr><th>Branch</th><th>Deposit</th><th>Accounts</th><th>Per Staff Dep</th></tr>'; for(var k in DATA){h+='<tr><td>'+k+'</td><td>'+fmt(DATA[k].dep)+'</td><td>'+DATA[k].acc+'</td><td>'+fmt(Math.round(DATA[k].dep/5))+'</td></tr>';} h+='<tr><td><b>TOTAL</b></td><td><b>904,285,911</b></td><td><b>25,008</b></td><td>-</td></tr></table>'; document.getElementById('allBranches').innerHTML=h;}
+var lv=document.getElementById('level').value;var nm=document.getElementById('name').value.trim();var br=document.getElementById('branch').value;var pw=document.getElementById('pw').value.trim();var ok=false;
+if(lv==='STAFF'&&pw==='2121')ok=true;if(lv==='MANAGER'&&pw==='1212')ok=true;if(lv==='DIRECTOR'&&pw==='2323')ok=true;
+if(!nm){document.getElementById('err').innerText='Please type your Name';return;}
+if(!ok){document.getElementById('err').innerText='Wrong Password for '+lv;return;}
+document.getElementById('loginCard').classList.add('hide');
+if(lv==='STAFF'){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm.toUpperCase();document.getElementById('sBranch').innerText=br;var t=DATA[br];document.getElementById('sTarget').innerHTML='<b>MY CASCADED TARGET (Branch / 5):</b><br>Deposit: '+fmt(Math.round(t.dep/5))+' Birr (Branch: '+fmt(t.dep)+')<br>Saving: '+fmt(Math.round(t.sav/5))+' | Demand: '+fmt(Math.round(t.dem/5))+' | IFB: '+fmt(Math.round(t.ifb/5))+'<br>Accounts: '+Math.ceil(t.acc/5)+' (Branch: '+t.acc+')';}
+if(lv==='MANAGER'){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm.toUpperCase();document.getElementById('mBranch').innerText=br;var t2=DATA[br];document.getElementById('mTarget').innerHTML='<b>'+br+' BRANCH TARGET 2026/27:</b><br>Deposit: '+fmt(t2.dep)+' | Saving: '+fmt(t2.sav)+' | Demand: '+fmt(t2.dem)+' | IFB: '+fmt(t2.ifb)+'<br>Accounts: '+t2.acc+' | Saving: '+t2.accSav+' | Demand: '+t2.accDem+' | IFB: '+t2.accIfb+'<br>Each Staff: Deposit '+fmt(Math.round(t2.dep/5))+' | Accounts '+Math.ceil(t2.acc/5);}
+if(lv==='DIRECTOR'){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm.toUpperCase();var h='<table><tr><th>Branch</th><th>Deposit</th><th>Accounts</th><th>Per Staff Dep</th></tr>';for(var k in DATA){h+='<tr><td>'+k+'</td><td>'+fmt(DATA[k].dep)+'</td><td>'+DATA[k].acc+'</td><td>'+fmt(Math.round(DATA[k].dep/5))+'</td></tr>';}h+='<tr><td><b>TOTAL</b></td><td><b>904,285,911</b></td><td><b>25,008</b></td><td>-</td></tr></table>';document.getElementById('allBranches').innerHTML=h;}
 }
 function logout(){location.reload();}
 function exportExcel(){
-  var csv='Branch,Deposit_Total,Saving,Demand,IFB,Accounts_Total,Per_Staff_Deposit,Per_Staff_Accounts\n';
-  for(var k in DATA){csv+=k+','+DATA[k].dep+','+DATA[k].sav+','+DATA[k].dem+','+DATA[k].ifb+','+DATA[k].acc+','+Math.round(DATA[k].dep/5)+','+Math.ceil(DATA[k].acc/5)+'\n';}
-  csv+='TOTAL,904285911,730432905,84449733,89403273,25008,,\n';
-  var a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,[STRIPPED] a.download='Bunna_Jimma_2026-27_Report.csv'; a.click(); alert('⬇️ Report Downloaded! Open in Excel!');
+var csv='Branch,Deposit_Total,Saving,Demand,IFB,Accounts_Total,Per_Staff_Deposit,Per_Staff_Accounts\n';
+for(var k in DATA){csv+=k+','+DATA[k].dep+','+DATA[k].sav+','+DATA[k].dem+','+DATA[k].ifb+','+DATA[k].acc+','+Math.round(DATA[k].dep/5)+','+Math.ceil(DATA[k].acc/5)+'\n';}
+csv+='TOTAL,904285911,730432905,84449733,89403273,25008,,\n';
+var a=document.createElement('a');
+var blob=new Blob([csv],{type:'text/csv'});
+a.href=URL.createObjectURL(blob);
+a.download='Bunna_Jimma_2026-27_Report.csv';
+a.click();
+alert('Report Downloaded! Open in Excel!');
 }
 </script>
 </body></html>
