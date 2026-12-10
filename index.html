@@ -1,46 +1,27 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BUNNA BANK - JIMMA</title>
-<style>
-body{font-family:Arial;background:#7A1A1A;margin:0}
-.header{background:#fff;text-align:center;padding:12px}
-.card{background:#fff;max-width:680px;margin:14px auto;padding:18px;border-radius:14px}
-input,select{width:100%;padding:13px;margin:7px 0;border:2px solid #7A1A1A;border-radius:10px;font-size:15px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#7A1A1A;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold}
-.hide{display:none}.center{text-align:center}
-</style></head>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JIMMA DISTRICT DAILY ACTIVITY & PERFORMANCE MANAGEMENT</title>
+<style>body{font-family:Arial;margin:0;background:#f4f4f4}.top{background:#4A0E0E;color:#fff;text-align:center;padding:15px}.top img{width:85px;height:85px;background:#fff;border-radius:50%;padding:8px}.top h1{margin:5px 0;font-size:22px}.box{background:#fff;margin:10px;padding:12px;border-radius:10px}input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#4A0E0E;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#4A0E0E;color:#fff}</style></head>
 <body>
-<div class="header"><h1>BUNNA BANK</h1><p>957 JIMMA DISTRICT-II • 2026/27 • Total 904,285,911 • 25,008</p></div>
-<div class="card" id="loginCard">
-<h2 class="center">Welcome Please Login</h2>
-<label>Level</label><select id="level"><option value="STAFF">STAFF</option><option value="MANAGER">MANAGER</option><option value="DIRECTOR">DIRECTOR</option></select>
-<label>Name</label><input id="name" placeholder="e.g. Mohamed">
-<label>Branch</label><select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
-<label>Password</label><input id="pw" type="password" placeholder="2121 / 1212 / 2323">
-<button onclick="login()">LOGIN</button>
-<p id="err" class="center" style="color:red"></p>
-<p class="center">Staff 2121 • Manager 1212 • Director 2323</p>
-</div>
-<div class="card hide" id="staffCard"><h2>STAFF - <span id="sName"></span> - <span id="sBranch"></span></h2><div id="sTarget"></div><button onclick="logout()">Logout</button></div>
-<div class="card hide" id="managerCard"><h2>MANAGER - <span id="mName"></span> - <span id="mBranch"></span></h2><div id="mTarget"></div><button onclick="logout()">Logout</button></div>
-<div class="card hide" id="directorCard"><h2>DIRECTOR - <span id="dName"></span> - ALL 23 BRANCHES</h2><div id="allBranches"></div><button onclick="logout()">Logout</button></div>
+<div class="top"><img src="logo.png"><h1>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE MANAGEMENT APP</h1><p>957 • 2026/27 FY • Total: 904,285,911 Birr • 25,008 Accounts</p></div>
+
+<div class="box"><h3>➕ Add New Record - ALL IN ONE</h3>
+<input id="date" type="date"><select id="branch"><option>Jimma Branch</option><option>Agaro Branch</option><option>Bedele Branch</option><option>Limmu Branch</option><option>Others</option></select>
+<input id="activity" placeholder="Activity e.g. Deposit Mobilization">
+<input id="target" type="number" placeholder="Target Birr"><input id="actual" type="number" placeholder="Actual Birr">
+<input id="accounts" type="number" placeholder="Accounts Opened">
+<button onclick="add()">✅ SAVE RECORD - ALL IN ONE</button></div>
+
+<div class="box"><h3>📊 ALL RECORDS IN ONE TABLE</h3>
+<table><thead><tr><th>Date</th><th>Branch</th><th>Activity</th><th>Target</th><th>Actual</th><th>%</th><th>Accounts</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="total" style="font-weight:bold;text-align:center"></p>
+<button onclick="exportCSV()">📥 Export Excel / CSV - ALL IN ONE</button>
+<button onclick="clearAll()" style="background:#999;margin-top:8px">Clear All</button></div>
+
 <script>
-var DATA={"JIMMA":{dep:56900000,acc:1054},"GAMBELLA":{dep:61900000,acc:1054},"NEKEMTE":{dep:42975520,acc:1200},"ASSOSA":{dep:51975520,acc:1000},"GHIMBI":{dep:41975520,acc:1200},"ANGER GUTEE":{dep:23975520,acc:900},"BONGA":{dep:41975520,acc:1000},"NEJO":{dep:28975520,acc:900},"NEWLAND":{dep:41975520,acc:1000},"ABAJIFAR":{dep:46975520,acc:1000},"MIZAN TEFERI":{dep:41975520,acc:1000},"TEPPI":{dep:31975520,acc:1000},"METU":{dep:38975520,acc:1000},"BEDELLE":{dep:38975520,acc:1200},"AGARO":{dep:36975520,acc:1200},"METTI":{dep:30975520,acc:900},"AMAN":{dep:31975520,acc:1200},"HERMATA":{dep:41975520,acc:1200},"Limmu":{dep:31975520,acc:1200},"ABAMEGAL":{dep:31975520,acc:1200},"GESHA":{dep:23975520,acc:1200},"CHORA":{dep:28975520,acc:1200},"DIMA":{dep:53975520,acc:1200}};
-function login(){
-alert("Button Clicked!");
-var lv=document.getElementById('level').value;
-var nm=document.getElementById('name').value;
-var br=document.getElementById('branch').value;
-var pw=document.getElementById('pw').value;
-if(nm===""){document.getElementById('err').innerText="Type Name";return;}
-if(lv==="STAFF"&&pw!=="2121"){document.getElementById('err').innerText="Wrong Password for STAFF - use 2121";return;}
-if(lv==="MANAGER"&&pw!=="1212"){document.getElementById('err').innerText="Wrong Password for MANAGER - use 1212";return;}
-if(lv==="DIRECTOR"&&pw!=="2323"){document.getElementById('err').innerText="Wrong Password for DIRECTOR - use 2323";return;}
-document.getElementById('loginCard').classList.add('hide');
-if(lv==="STAFF"){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm;document.getElementById('sBranch').innerText=br;document.getElementById('sTarget').innerHTML="MY TARGET: Deposit "+Math.round(DATA[br].dep/5)+" Birr | Accounts "+Math.ceil(DATA[br].acc/5)+" | Branch Total: "+DATA[br].dep;}
-if(lv==="MANAGER"){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm;document.getElementById('mBranch').innerText=br;document.getElementById('mTarget').innerHTML="BRANCH TARGET: Deposit "+DATA[br].dep+" | Accounts "+DATA[br].acc;}
-if(lv==="DIRECTOR"){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm;var h="";for(var k in DATA){h+=k+" - "+DATA[k].dep+" - "+DATA[k].acc+"<br>";}document.getElementById('allBranches').innerHTML=h+"TOTAL 904,285,911 - 25,008";}
-}
-function logout(){location.reload();}
-</script>
-</body></html>
+let data=JSON.parse(localStorage.getItem('jimma_all')||'[]');
+function render(){let tT=0,tA=0,tAcc=0;document.getElementById('rows').innerHTML=data.map(r=>{tT+=+r.target;tA+=+r.actual;tAcc+=+r.accounts;let p=r.target?Math.round(r.actual/r.target*100):0;return `<tr><td>${r.date}</td><td>${r.branch}</td><td>${r.activity}</td><td>${(+r.target).toLocaleString()}</td><td>${(+r.actual).toLocaleString()}</td><td>${p}%</td><td>${r.accounts}</td></tr>`}).join('');document.getElementById('total').innerText=`TOTAL: Target ${tT.toLocaleString()} | Actual ${tA.toLocaleString()} | ${tT?Math.round(tA/tT*100):0}% | Accounts ${tAcc}`;}
+function add(){let r={date:date.value,branch:branch.value,activity:activity.value,target:target.value||0,actual:actual.value||0,accounts:accounts.value||0};if(!r.date||!r.activity)return alert('Add Date & Activity');data.push(r);localStorage.setItem('jimma_all',JSON.stringify(data));render();activity.value='';target.value='';actual.value='';accounts.value='';alert('Saved!')}
+function exportCSV(){let csv='Date,Branch,Activity,Target,Actual,%,Accounts\n'+data.map(r=>`${r.date},${r.branch},${r.activity},${r.target},${r.actual},${r.target?Math.round(r.actual/r.target*100):0},${r.accounts}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='JIMMA_ALL_IN_ONE.csv';a.click();}
+function clearAll(){if(confirm('Clear all?')){data=[];localStorage.removeItem('jimma_all');render();}}
+document.getElementById('date').valueAsDate=new Date();render();
+</script></body></html>
