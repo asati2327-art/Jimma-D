@@ -10,4 +10,17 @@
 <input id="loginName" type="text" placeholder="Full Name (Branch Users)" style="display:none">
 <button onclick="login()" style="background:#C9A227;color:#000">LOGIN</button>
 <button onclick="showReg()" style="background:#fff;color:#4A0E0E;margin-top:8px">REGISTER - New Branch User</button>
-<p id="err" style="color:yellow"></p><p style="font
+<p id="err" style="color:yellow"></p><p style="font-size:12px">District:2323 | Manager:1212</p></div>
+<div id="register" style="display:none;background:#4A0E0E;color:#fff;text-align:center;padding:30px 15px;min-height:100vh">
+<h2>REGISTER</h2><select id="regRole"><option value="branch">Branch Manager</option><option value="staff">Branch Staff</option></select>
+<select id="regBranch"></select><input id="regName" type="text" placeholder="Full Name"><input id="regPass" type="password" placeholder="Create Password"><input id="regPass2" type="password" placeholder="Confirm Password">
+<button onclick="doRegister()" style="background:#C9A227;color:#000">SUBMIT FOR APPROVAL</button>
+<button onclick="showLogin()" style="background:#fff;color:#4A0E0E;margin-top:8px">BACK TO LOGIN</button><p id="regErr" style="color:yellow"></p></div>
+<div id="app" style="display:none">
+<div class="top"><img src="IMG_20261210_085934_932.jpg"><h1>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h1><p id="who"></p><p id="whoName" style="color:#FFD700"></p></div>
+<div style="display:flex;gap:5px;margin:10px"><button onclick="showTab('dash')" id="tabDash">Dashboard</button><button onclick="showTab('rep')" id="tabRep">Report</button><button onclick="showTab('appr')" id="tabAppr" style="display:none">Approvals</button></div>
+<div id="dash"><div class="box"><h3>KPI - ALL 7 KPIs</h3><div class="kpi"><div>Deposit<br><span id="k_deposit">0</span></div><div>Customer<br><span id="k_customer">0</span></div><div>IFB<br><span id="k_ifb">0</span></div><div>RTGS<br><span id="k_rtgs">0</span></div><div>DFS Disb<br><span id="k_dfsd">0</span></div><div>DFS Coll<br><span id="k_dfsc">0</span></div><div>FCY<br><span id="k_fcy">0</span></div><div>Total<br><span id="k_total">0%</span></div></div></div>
+<div class="box"><h3>Add Record</h3><input id="date" type="date"><select id="branch"></select><select id="kpi"><option>Deposit</option><option>Customer Base</option><option>IFB</option><option>Incoming RTGS</option><option>DFS Disbursement</option><option>DFS Collection</option><option>FCY</option></select><input id="target" type="number" placeholder="Target"><input id="actual" type="number" placeholder="Actual"><input id="accounts" type="number" placeholder="Accounts"><button onclick="add()">SAVE RECORD</button></div></div>
+<div id="rep" style="display:none"><div class="box"><h3><span id="viewTitle">REPORT</span></h3><table><thead><tr><th>Date</th><th>Branch</th><th>KPI</th><th>Target</th><th>Actual</th><th>%</th><th>Acc</th></tr></thead><tbody id="rows"></tbody></table><p id="total" style="font-weight:bold;text-align:center"></p><button onclick="exportCSV()" id="exportBtn">Export Excel</button><button onclick="clearAll()" style="background:#999;margin-top:8px" id="clearBtn">Clear All - Admin Only</button></div></div>
+<div id="appr" style="display:none"><div class="box"><h3>Pending - District Approval</h3><div id="pendingList"></div></div><div class="box"><h3>Approved Users</h3><div id="approvedList"></div></div></div>
+<button onclick="logout()" style="background:#333;margin:10px;width:calc(100% - 20px)">LOGOUT</button></div>
