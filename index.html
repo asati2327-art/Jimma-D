@@ -1,88 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bunna Bank - Jimma District</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUNNA BANK - JIMMA DISTRICT</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#FFFDF5;color:#1A1A1A}
-.header{background:#4A0E0E;color:white;text-align:center;padding:22px 12px;border-bottom:4px solid #C9A227}
-.header h1{font-size:28px;letter-spacing:2px}
-.header p{color:#FFD97A;font-weight:bold;margin-top:6px}
-.header small{color:white;opacity:.9}
-.kpi{display:flex;gap:10px;padding:14px;flex-wrap:wrap;justify-content:center}
-.card{background:white;border:2px solid #4A0E0E;border-radius:14px;padding:12px;text-align:center;min-width:140px;flex:1}
-.card b{font-size:22px;color:#4A0E0E}
-.card span{font-size:12px;color:#666}
-.roles{display:flex;gap:10px;padding:0 14px;flex-wrap:wrap}
-.role{flex:1;min-width:140px;border-radius:12px;padding:12px;text-align:center;font-weight:bold}
-.r1{background:#4A0E0E;color:white}.r2{background:#C9A227;color:#4A0E0E}.r3{background:#0E6B3A;color:white}
-.role small{font-weight:normal;display:block;margin-top:4px}
-h2{padding:16px 14px 6px;color:#4A0E0E}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:10px 14px}
-.branch{background:white;border:2px solid #4A0E0E;border-radius:12px;padding:10px;text-align:center}
-.branch b{font-size:13px}
-.bar{height:8px;background:#F3E8C8;border-radius:10px;overflow:hidden;margin:8px 0}
-.fill{height:100%;background:#0E6B3A}
-.pct{font-weight:bold;color:#0E6B3A}
-.narr{margin:14px;background:white;border:2px solid #4A0E0E;border-radius:12px;padding:14px}
-.narr input,.narr textarea,.narr select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
-.btn{background:#4A0E0E;color:white;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer}
-.footer{text-align:center;padding:14px;color:#4A0E0E;font-weight:bold;font-size:12px}
-</style>
-</head>
+body{font-family:Arial;background:#7A1A1A;margin:0;color:#333}
+.header{background:#fff;text-align:center;padding:14px;border-bottom:6px solid #C9A227}
+.header h1{color:#7A1A1A;margin:0;font-size:22px}.header p{color:#7A1A1A;font-weight:bold;margin:4px}
+.card{background:#fff;max-width:650px;margin:14px auto;padding:18px;border-radius:14px;border:3px solid #C9A227}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:2px solid #7A1A1A;border-radius:10px;font-size:15px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#7A1A1A;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+.btn-gold{background:#C9A227;color:#7A1A1A}.btn-small{width:auto;padding:8px 14px;font-size:14px;margin:4px}
+table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;padding:9px;text-align:left}td{padding:9px;border-bottom:1px solid #eee}
+.good{color:green;font-weight:bold}.weak{color:red;font-weight:bold}.center{text-align:center}.hide{display:none}
+.badge{display:inline-block;background:#FFF2CC;border:1px solid #C9A227;padding:6px 10px;border-radius:20px;font-weight:bold}
+</style></head>
 <body>
-<div class="header">
-<h1>BUNNA BANK</h1>
-<p>Bank of the Visionaries!</p>
-<small>JIMMA DISTRICT • FINAL VERSION • SAMPLE for Practice</small>
+<div class="header"><h1>BUNNA BANK</h1><p>JIMMA DISTRICT • Staff Daily Activity • Bank of the Visionaries!</p></div>
+
+<!-- LOGIN -->
+<div class="card" id="loginCard">
+<h2 class="center">Welcome 👋 Please Login</h2>
+<label>Your Level</label>
+<select id="level"><option value="STAFF">STAFF LEVEL</option><option value="MANAGER">BRANCH MANAGER LEVEL</option><option value="DIRECTOR">DISTRICT DIRECTOR LEVEL</option></select>
+<label>Your Name</label><input id="name" placeholder="e.g. abebe">
+<label>Your Branch (Staff / Manager only)</label>
+<select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
+<label>Password</label><input id="pw" type="password" placeholder="Staff 2121 / Manager 1212 / Director 2323">
+<button onclick="login()">LOGIN →</button>
+<p class="center" style="font-size:13px;color:#666">Staff: 2121 • Manager: 1212 • Director: 2323<br>Staff & Manager see ONLY their branch. Director sees ALL branches.</p>
+<p id="err" class="center weak"></p>
 </div>
 
-<div class="kpi">
-<div class="card"><b>23</b><br><span>Branches</span></div>
-<div class="card"><b>138</b><br><span>Staff</span></div>
-<div class="card"><b>93.4%</b><br><span>District Avg</span></div>
-<div class="card"><b>21</b><br><span>Approved Today</span></div>
+<!-- STAFF -->
+<div class="card hide" id="staffCard">
+<h2>👤 STAFF — <span id="sName"></span> • <span id="sBranch"></span></h2>
+<span class="badge">MY BRANCH ONLY</span>
+<p><b>My Branch Today:</b> Deposit 85% • Customer 92% • Mobile 78%</p>
+<label>Deposit (Birr) - Actual</label><input type="number" placeholder="e.g. 50000">
+<label>Customer (No) - Actual</label><input type="number" placeholder="e.g. 10">
+<label>Mobile Banking (No) - Actual</label><input type="number" placeholder="e.g. 5">
+<label>Merchants (No) - Actual</label><input type="number" placeholder="e.g. 2">
+<label>Narration / What did you do today?</label><textarea placeholder="e.g. Visited 5 customers in Jimma market..."></textarea>
+<button onclick="alert('✅ Sent to your Branch Manager! Thank you '+document.getElementById('name').value)">SEND TO MANAGER ✅</button>
+<button class="btn-gold" onclick="logout()">Logout</button>
 </div>
 
-<div class="roles">
-<div class="role r1">STAFF<small>Post Daily + Narration</small></div>
-<div class="role r2">BRANCH MANAGER<small>Approve / Reject</small></div>
-<div class="role r3">DISTRICT DIRECTOR<small>View All 23 Branches</small></div>
-</div>
-<p style="text-align:center;padding:10px;font-weight:bold;color:#4A0E0E">1. Staff posts → 2. Manager approves → 3. Director sees dashboard</p>
-
-<h2>FINAL DASHBOARD — All 23 Branches — Target 100 vs Actual</h2>
-<div class="grid" id="grid"></div>
-
-<div class="narr">
-<h3 style="color:#4A0E0E">Staff Post — With Narration</h3>
-<select id="br"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
-<input id="actual" type="number" placeholder="Actual e.g. 89 (Target 100)">
-<textarea id="narrText" rows="3" placeholder='Narration e.g. Today opened 12 accounts, deposit 85/100. Challenge: 2 pending. Tomorrow: follow up.'></textarea>
-<button class="btn" onclick="post()">SEND TO MANAGER FOR APPROVAL</button>
-<p id="msg" style="margin-top:10px;color:#0E6B3A;font-weight:bold"></p>
+<!-- MANAGER -->
+<div class="card hide" id="managerCard">
+<h2>🏢 BRANCH MANAGER — <span id="mName"></span> • <span id="mBranch"></span></h2>
+<span class="badge">MY BRANCH ONLY - Cannot see other branches</span>
+<h3>📊 My Branch Status Today</h3>
+<table><tr><th>KPI</th><th>Target</th><th>Actual</th><th>%</th></tr>
+<tr><td>Deposit</td><td>500,000</td><td>425,000</td><td class="good">85%</td></tr>
+<tr><td>Customer</td><td>50</td><td>46</td><td class="good">92%</td></tr>
+<tr><td>Mobile Banking</td><td>30</td><td>24</td><td>80%</td></tr></table>
+<h3>👥 My Staff Posts - Approve / Reject</h3>
+<p>Abebe - Deposit 50,000 - Visited market <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button> <button class="btn-small" onclick="alert('❌ Rejected')">Reject ❌</button></p>
+<p>Dawit - Customer 10 - New account opening <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button> <button class="btn-small" onclick="alert('❌ Rejected')">Reject ❌</button></p>
+<button class="btn-gold" onclick="logout()">Logout</button>
 </div>
 
-<div class="footer">FINALIZED • Logo Only — Maroon + White + Gold • Ready for Director / Manager / Staff</div>
+<!-- DIRECTOR -->
+<div class="card hide" id="directorCard">
+<h2>👑 DISTRICT DIRECTOR — <span id="dName"></span> • ALL 23 BRANCHES</h2>
+<span class="badge">ALL BRANCHES + SEND DIRECTION</span>
+<h3>📢 Send Direction / Message to ALL - Once</h3>
+<textarea id="msg" placeholder="e.g. Dear all staff, tomorrow focus on Deposit and Mobile Banking. Let's win! - District Director"></textarea>
+<button onclick="alert('📢 Direction sent to ALL 23 branches!')">SEND DIRECTION TO ALL 📢</button>
+<h3>📊 All Branches Performance</h3>
+<table><tr><th>Branch</th><th>Score</th><th>Status</th></tr>
+<tr><td>JIMMA</td><td>89</td><td class="good">Good</td></tr>
+<tr><td>GAMBELLA</td><td>92</td><td class="good">Excellent</td></tr>
+<tr><td>NEKEMTE</td><td>86</td><td class="good">Good</td></tr>
+<tr><td>ASSOSA</td><td>83</td><td>Good</td></tr>
+<tr><td>AGARO</td><td>78</td><td>Need Support</td></tr>
+<tr><td>BEDELLE</td><td>71</td><td class="weak">Weak - Support Needed</td></tr></table>
+<p style="font-size:13px">+ 17 more branches in full version. Total: 23 Branches, 138 Staff, District Avg 93.4%</p>
+<button class="btn-gold" onclick="logout()">Logout</button>
+</div>
 
 <script>
-const branches=["JIMMA","GAMBELLA","NEKEMTE","ASSOSA","GHIMBI","ANGER GUTEE","BONGA","NEJO","NEWLAND","ABAJIFAR","MIZAN TEFERI","TEPPI","METU","BEDELLE","AGARO","METTI","AMAN","HERMATA","Limmu","ABAMEGAL","GESHA","CHORA","DIMA"];
-const vals=[89,92,95,88,91,93,96,90,87,94,89,92,95,88,91,93,90,94,89,92,95,88,91];
-let html="";
-branches.forEach((b,i)=>{
-  let a=vals[i];
-  html+=`<div class="branch"><b>${b}</b><div class="pct">${a}% • ${a}/100</div><div class="bar"><div class="fill" style="width:${a}%"></div></div><small>${a>=90?"EXCELLENT":"GOOD"}</small></div>`;
-});
-document.getElementById("grid").innerHTML=html;
-function post(){
-  let b=document.getElementById("br").value;
-  let a=document.getElementById("actual").value||"89";
-  let n=document.getElementById("narrText").value||"Daily report posted.";
-  document.getElementById("msg").innerText="✅ "+b+" — "+a+"/100 sent to Manager. Narration: "+n;
-  alert("Sent to Manager for Approval!");
+function login(){
+  var lv=document.getElementById('level').value;
+  var nm=document.getElementById('name').value.trim();
+  var br=document.getElementById('branch').value;
+  var pw=document.getElementById('pw').value.trim();
+  var ok=false;
+  if(lv==='STAFF' && pw==='2121') ok=true;
+  if(lv==='MANAGER' && pw==='1212') ok=true;
+  if(lv==='DIRECTOR' && pw==='2323') ok=true;
+  if(!nm){document.getElementById('err').innerText='Please type your Name';return;}
+  if(!ok){document.getElementById('err').innerText='❌ Wrong Password for '+lv+'. Try again.';return;}
+  document.getElementById('loginCard').classList.add('hide');
+  if(lv==='STAFF'){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm.toUpperCase();document.getElementById('sBranch').innerText=br;}
+  if(lv==='MANAGER'){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm.toUpperCase();document.getElementById('mBranch').innerText=br;}
+  if(lv==='DIRECTOR'){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm.toUpperCase();}
 }
+function logout(){location.reload();}
 </script>
-</body>
-</html>
+</body></html>
