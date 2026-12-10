@@ -1,115 +1,49 @@
-<!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jimma District Performance</title>
-<style>
-body{font-family:sans-serif;background:#f5f0eb;margin:0}
-.h{background:#7a1f2b;color:white;padding:18px;text-align:center}
-.h img{width:170px;background:white;border-radius:12px;padding:6px}
-.card{background:white;margin:12px;padding:16px;border-radius:15px}
-input,select{width:94%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
-.btn{background:#7a1f2b;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px}
-.btn2{background:#1a7a3a;color:white;border:none;padding:10px;width:100%;border-radius:10px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.b{background:white;border-radius:15px;padding:14px;text-align:center}
-.b h2{color:#7a1f2b;margin:0;font-size:22px}
-.t{background:white;margin:12px;border-radius:15px;padding:15px}
-.r{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee;font-size:14px}
-.bar{background:#eee;height:10px;border-radius:10px;margin:5px 0}
-.fill{background:#7a1f2b;height:10px;border-radius:10px}
-.tab{display:flex;gap:5px;padding:0 12px}
-.tab button{flex:1;padding:10px;border:none;border-radius:10px;background:#ddd}
-.tab button.on{background:#7a1f2b;color:white}
-.hide{display:none}
-</style></head><body>
+<!-- ===== TARGET - ALL LEVELS ===== -->
+<div style="background:white;padding:15px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #ddd">
 
-<div class="h"><img src="https://bunnabanksc.com/wp-content/uploads/2023/06/logo-1-768x268.png"><h2>🏦 District Performance Management System</h2><p>Bunna Bank - Jimma District | Best District</p></div>
+<h3 style="color:#1a3a5a;margin:0">🎯 TARGET - ALL LEVELS</h3>
 
-<div id="login" class="card" style="text-align:center">
-<h3>🔐 Login</h3>
-<select id="role"><option>District Director</option><option>Branch Manager</option><option>Staff</option></select><br>
-<select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select><br>
-<input placeholder="Your Name"><br>
-<input type="password" placeholder="Password"><br>
-<button class="btn" onclick="showDash()">Login → Dashboard</button>
-<p>Demo: Any name works</p>
+<!-- DISTRICT TARGET -->
+<div style="background:#1a3a5a;color:white;padding:12px;border-radius:10px;margin:10px 0">
+<b>🏛️ DISTRICT TARGET - JIMMA</b><br>
+Deposit Target: <input id="districtTarget" type="number" value="5000000" style="padding:6px;width:120px;border-radius:6px;border:none"> Birr
+<button onclick="updateTargets()" style="padding:6px 12px;background:#FFD700;border:none;border-radius:6px;font-weight:bold">Save Target</button>
+<div style="background:#ffffff33;height:18px;border-radius:10px;margin-top:8px;overflow:hidden">
+<div id="districtBar" style="height:100%;width:47%;background:#28a745;text-align:center;font-size:12px;line-height:18px">47%</div>
+</div>
+<span id="districtText">Actual: 2,360,016 / Target: 5,000,000</span>
 </div>
 
-<div id="dash" class="hide">
-<div class="tab"><button id="t1" class="on" onclick="tab('d1')">District</button><button id="t2" onclick="tab('d2')">Daily Entry</button><button id="t3" onclick="tab('d3')">Branches</button></div>
+<!-- BRANCH TARGET -->
+<h4>🏦 BRANCH TARGETS</h4>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<tr style="background:#1a3a5a;color:white"><th style="padding:8px;text-align:left">Branch</th><th>Target</th><th>Actual</th><th>%</th><th>Bar</th></tr>
+<tr><td style="padding:8px"><b>JIMMA</b></td><td><input class="bTarget" data-branch="JIMMA" type="number" value="1000000" style="width:90px;padding:5px"></td><td class="bActual">2,360,016</td><td class="bPct"><b>236%</b></td><td><div style="background:#eee;height:12px;border-radius:6px"><div style="width:100%;height:100%;background:#28a745;border-radius:6px"></div></div></td></tr>
+<tr><td style="padding:8px"><b>AGARO</b></td><td><input class="bTarget" data-branch="AGARO" type="number" value="500000" style="width:90px;padding:5px"></td><td class="bActual">0</td><td class="bPct"><b>0%</b></td><td><div style="background:#eee;height:12px;border-radius:6px"><div style="width:0%;height:100%;background:#dc3545;border-radius:6px"></div></div></td></tr>
+<tr><td style="padding:8px"><b>METU</b></td><td><input class="bTarget" data-branch="METU" type="number" value="500000" style="width:90px;padding:5px"></td><td class="bActual">0</td><td class="bPct"><b>0%</b></td><td><div style="background:#eee;height:12px;border-radius:6px"><div style="width:0%;height:100%;background:#dc3545;border-radius:6px"></div></div></td></tr>
+</table>
+<p style="font-size:12px;color:gray">Tip: Change any Target number, then tap Save Target. Add same row for other 20 branches.</p>
 
-<div id="d1">
-<div class="g">
-<div class="b"><h2>23</h2><p>🏢 Branches</p></div>
-<div class="b"><h2>121</h2><p>👥 Staff (Jimma 8 + Gambella 8 + 21x5)</p></div>
-<div class="b"><h2>250K+</h2><p>👤 Customer Base (Est.)</p></div>
-<div class="b"><h2>1.9B</h2><p>💰 Deposit Birr (Est.)</p></div>
-</div>
-<div class="t"><h3>🎯 District Target vs Actual - 7 KPIs</h3>
-<p><b>1. Deposit:</b> Target 2.2B / Actual 1.9B - 86%</p><div class="bar"><div class="fill" style="width:86%"></div></div>
-<p><b>2. Customer Base:</b> Target 300K / Actual 250K - 83%</p><div class="bar"><div class="fill" style="width:83%"></div></div>
-<p><b>3. FCY:</b> Target 50M / Actual 41M - 82%</p><div class="bar"><div class="fill" style="width:82%"></div></div>
-<p><b>4. Merchant:</b> Target 500 / Actual 420 - 84%</p><div class="bar"><div class="fill" style="width:84%"></div></div>
-<p><b>5. DFS Collection:</b> Target 800M / Actual 680M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
-<p><b>6. DFS Disbursement:</b> Target 600M / Actual 510M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
-<p><b>7. IFB Deposit:</b> Target 400M / Actual 340M - 85%</p><div class="bar"><div class="fill" style="width:85%"></div></div>
-</div>
-<div class="t"><h3>🏆 Top Branches Today</h3>
-<div class="r"><span>1. JIMMA - 8 Staff</span><b>95% ✅</b></div>
-<div class="r"><span>2. GAMBELLA - 8 Staff</span><b>92% ✅</b></div>
-<div class="r"><span>3. AGARO - 5 Staff</span><b>88%</b></div>
-<div class="r"><span>4. BEDELLE - 5 Staff</span><b>85%</b></div>
-<div class="r"><span>5. METU - 5 Staff</span><b>82%</b></div>
-</div>
-</div>
+<!-- STAFF TARGET -->
+<h4>👤 STAFF TARGETS</h4>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+<tr style="background:#28a745;color:white"><th style="padding:8px;text-align:left">Staff</th><th>Branch</th><th>Target</th><th>Actual</th><th>%</th></tr>
+<tr><td style="padding:8px"><b>Atinkugn Asefa</b></td><td>JIMMA</td><td><input type="number" value="500000" style="width:90px;padding:5px"></td><td>1,360,016</td><td><b style="color:#28a745">272% 🟢</b></td></tr>
+<tr><td style="padding:8px"><b>Mohammed Adem</b></td><td>JIMMA</td><td><input type="number" value="500000" style="width:90px;padding:5px"></td><td>1,000,000</td><td><b style="color:#28a745">200% 🟢</b></td></tr>
+</table>
 
-<div id="d2" class="hide">
-<div class="card"><h3>📝 Staff Daily Activity - Post KPI</h3>
-<p>Branch: <b id="showBranch">JIMMA</b> | Date: Today</p>
-<label>1. Deposit (Birr)</label><input type="number" placeholder="e.g. 50000">
-<label>2. Customer Base (New)</label><input type="number" placeholder="e.g. 15">
-<label>3. FCY (USD)</label><input type="number" placeholder="e.g. 2000">
-<label>4. Merchant (New)</label><input type="number" placeholder="e.g. 2">
-<label>5. DFS Collection</label><input type="number" placeholder="e.g. 30000">
-<label>6. DFS Disbursement</label><input type="number" placeholder="e.g. 20000">
-<label>7. IFB Deposit</label><input type="number" placeholder="e.g. 40000">
-<button class="btn2" onclick="alert('✅ Submitted to Branch Manager! Waiting for Approval')">Submit to Branch Manager →</button>
-<p style="font-size:13px">Branch Manager will Approve, then District Director can view.</p>
-</div>
-</div>
-
-<div id="d3" class="hide">
-<div class="t"><h3>🏢 All 23 Branches - Staff Size</h3>
-<div class="r"><span>JIMMA</span><b>8 Staff ⭐</b></div>
-<div class="r"><span>GAMBELLA</span><b>8 Staff ⭐</b></div>
-<div class="r"><span>NEKEMTE</span><b>5 Staff</b></div>
-<div class="r"><span>ASSOSA</span><b>5 Staff</b></div>
-<div class="r"><span>GHIMBI</span><b>5 Staff</b></div>
-<div class="r"><span>ANGER GUTEE</span><b>5 Staff</b></div>
-<div class="r"><span>BONGA</span><b>5 Staff</b></div>
-<div class="r"><span>NEJO</span><b>5 Staff</b></div>
-<div class="r"><span>NEWLAND</span><b>5 Staff</b></div>
-<div class="r"><span>ABAJIFAR</span><b>5 Staff</b></div>
-<div class="r"><span>MIZAN TEFERI</span><b>5 Staff</b></div>
-<div class="r"><span>TEPPI</span><b>5 Staff</b></div>
-<div class="r"><span>METU</span><b>5 Staff</b></div>
-<div class="r"><span>BEDELLE</span><b>5 Staff</b></div>
-<div class="r"><span>AGARO</span><b>5 Staff</b></div>
-<div class="r"><span>METTI</span><b>5 Staff</b></div>
-<div class="r"><span>AMAN</span><b>5 Staff</b></div>
-<div class="r"><span>HERMATA</span><b>5 Staff</b></div>
-<div class="r"><span>Limmu</span><b>5 Staff</b></div>
-<div class="r"><span>ABAMEGAL</span><b>5 Staff</b></div>
-<div class="r"><span>GESHA</span><b>5 Staff</b></div>
-<div class="r"><span>CHORA</span><b>5 Staff</b></div>
-<div class="r"><span>DIMA</span><b>5 Staff</b></div>
-</div>
-</div>
-
-<div style="padding:0 12px 20px"><button class="btn" onclick="location.reload()">⬅ Logout</button></div>
 </div>
 
 <script>
-function showDash(){document.getElementById('login').style.display='none';document.getElementById('dash').classList.remove('hide');document.getElementById('showBranch').innerText=document.getElementById('branch').value;}
-function tab(id){['d1','d2','d3'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');['t1','t2','t3'].forEach(x=>document.getElementById(x).classList.remove('on'));if(id=='d1')document.getElementById('t1').classList.add('on');if(id=='d2')document.getElementById('t2').classList.add('on');if(id=='d3')document.getElementById('t3').classList.add('on');}
+function updateTargets(){
+  var target = Number(document.getElementById('districtTarget').value) || 1;
+  var actual = 2360016; // Change this to your real total from page
+  var pct = Math.round(actual/target*100);
+  var bar = document.getElementById('districtBar');
+  bar.style.width = Math.min(pct,100)+'%';
+  bar.innerText = pct+'%';
+  bar.style.background = pct>=80 ? '#28a745' : pct>=50 ? '#ffc107' : '#dc3545';
+  document.getElementById('districtText').innerText = 'Actual: '+actual.toLocaleString()+' / Target: '+target.toLocaleString();
+  alert('✅ District Target Saved: '+pct+'%');
+}
 </script>
-</body></html>
