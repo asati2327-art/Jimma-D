@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BUNNA BANK - JIMMA DISTRICT</title>
+<title>BUNNA BANK - JIMMA DISTRICT 2026/27</title>
 <style>
 body{font-family:Arial;background:#7A1A1A;margin:0;color:#333}
-.header{background:#fff;text-align:center;padding:14px;border-bottom:6px solid #C9A227}
-.header h1{color:#7A1A1A;margin:0;font-size:22px}.header p{color:#7A1A1A;font-weight:bold;margin:4px}
-.card{background:#fff;max-width:650px;margin:14px auto;padding:18px;border-radius:14px;border:3px solid #C9A227}
+.header{background:#fff;text-align:center;padding:12px;border-bottom:6px solid #C9A227}
+.header img{width:90px;height:90px;object-fit:contain}
+.header h1{color:#7A1A1A;margin:2px;font-size:22px}.header p{color:#7A1A1A;font-weight:bold;margin:4px}
+.card{background:#fff;max-width:680px;margin:14px auto;padding:18px;border-radius:14px;border:3px solid #C9A227}
 input,select,textarea{width:100%;padding:13px;margin:7px 0;border:2px solid #7A1A1A;border-radius:10px;font-size:15px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#7A1A1A;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
 .btn-gold{background:#C9A227;color:#7A1A1A}.btn-small{width:auto;padding:8px 14px;font-size:14px;margin:4px}
@@ -14,87 +15,104 @@ table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;pa
 .badge{display:inline-block;background:#FFF2CC;border:1px solid #C9A227;padding:6px 10px;border-radius:20px;font-weight:bold}
 </style></head>
 <body>
-<div class="header"><h1>BUNNA BANK</h1><p>JIMMA DISTRICT • Staff Daily Activity • Bank of the Visionaries!</p></div>
+<div class="header"><img src="logo.png"><h1>BUNNA BANK</h1><p>957 JIMMA DISTRICT-II • 2026/27 FY • Bank of the Visionaries!</p></div>
 
-<!-- LOGIN -->
 <div class="card" id="loginCard">
 <h2 class="center">Welcome 👋 Please Login</h2>
 <label>Your Level</label>
 <select id="level"><option value="STAFF">STAFF LEVEL</option><option value="MANAGER">BRANCH MANAGER LEVEL</option><option value="DIRECTOR">DISTRICT DIRECTOR LEVEL</option></select>
 <label>Your Name</label><input id="name" placeholder="e.g. abebe">
-<label>Your Branch (Staff / Manager only)</label>
+<label>Your Branch</label>
 <select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
 <label>Password</label><input id="pw" type="password" placeholder="Staff 2121 / Manager 1212 / Director 2323">
 <button onclick="login()">LOGIN →</button>
-<p class="center" style="font-size:13px;color:#666">Staff: 2121 • Manager: 1212 • Director: 2323<br>Staff & Manager see ONLY their branch. Director sees ALL branches.</p>
+<p class="center" style="font-size:13px;color:#666">Staff: 2121 • Manager: 1212 • Director: 2323<br>District Total: Deposit 904,285,911 • Accounts 25,008</p>
 <p id="err" class="center weak"></p>
 </div>
 
-<!-- STAFF -->
 <div class="card hide" id="staffCard">
 <h2>👤 STAFF — <span id="sName"></span> • <span id="sBranch"></span></h2>
-<span class="badge">MY BRANCH ONLY</span>
-<p><b>My Branch Today:</b> Deposit 85% • Customer 92% • Mobile 78%</p>
-<label>Deposit (Birr) - Actual</label><input type="number" placeholder="e.g. 50000">
-<label>Customer (No) - Actual</label><input type="number" placeholder="e.g. 10">
-<label>Mobile Banking (No) - Actual</label><input type="number" placeholder="e.g. 5">
-<label>Merchants (No) - Actual</label><input type="number" placeholder="e.g. 2">
-<label>Narration / What did you do today?</label><textarea placeholder="e.g. Visited 5 customers in Jimma market..."></textarea>
-<button onclick="alert('✅ Sent to your Branch Manager! Thank you '+document.getElementById('name').value)">SEND TO MANAGER ✅</button>
+<span class="badge">MY BRANCH ONLY • MY CASCADED TARGET = Branch ÷ 5</span>
+<div id="sTarget" style="background:#FFF2CC;padding:12px;border-radius:10px;margin:10px 0"></div>
+<label>Deposit Actual (Birr)</label><input type="number" placeholder="e.g. 50000">
+<label>Customer Actual (No)</label><input type="number" placeholder="e.g. 10">
+<label>Mobile / Channel Actual</label><input type="number" placeholder="e.g. 5">
+<label>Narration</label><textarea placeholder="What did you do today?"></textarea>
+<button onclick="alert('✅ Sent to Branch Manager!')">SEND TO MANAGER ✅</button>
 <button class="btn-gold" onclick="logout()">Logout</button>
 </div>
 
-<!-- MANAGER -->
 <div class="card hide" id="managerCard">
 <h2>🏢 BRANCH MANAGER — <span id="mName"></span> • <span id="mBranch"></span></h2>
-<span class="badge">MY BRANCH ONLY - Cannot see other branches</span>
-<h3>📊 My Branch Status Today</h3>
-<table><tr><th>KPI</th><th>Target</th><th>Actual</th><th>%</th></tr>
-<tr><td>Deposit</td><td>500,000</td><td>425,000</td><td class="good">85%</td></tr>
-<tr><td>Customer</td><td>50</td><td>46</td><td class="good">92%</td></tr>
-<tr><td>Mobile Banking</td><td>30</td><td>24</td><td>80%</td></tr></table>
-<h3>👥 My Staff Posts - Approve / Reject</h3>
-<p>Abebe - Deposit 50,000 - Visited market <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button> <button class="btn-small" onclick="alert('❌ Rejected')">Reject ❌</button></p>
-<p>Dawit - Customer 10 - New account opening <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button> <button class="btn-small" onclick="alert('❌ Rejected')">Reject ❌</button></p>
+<span class="badge">MY BRANCH ONLY • 5 STAFF</span>
+<div id="mTarget" style="background:#FFF2CC;padding:12px;border-radius:10px;margin:10px 0"></div>
+<h3>👥 My 5 Staff</h3>
+<p>Staff 1 <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button> <button class="btn-small" onclick="alert('❌ Rejected')">Reject ❌</button></p>
+<p>Staff 2 <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button></p>
+<p>Staff 3 <button class="btn-small" onclick="alert('✅ Approved')">Approve ✅</button></p>
+<button class="btn-gold" onclick="exportExcel()">⬇️ DOWNLOAD MY BRANCH REPORT - EXCEL</button>
 <button class="btn-gold" onclick="logout()">Logout</button>
 </div>
 
-<!-- DIRECTOR -->
 <div class="card hide" id="directorCard">
 <h2>👑 DISTRICT DIRECTOR — <span id="dName"></span> • ALL 23 BRANCHES</h2>
-<span class="badge">ALL BRANCHES + SEND DIRECTION</span>
-<h3>📢 Send Direction / Message to ALL - Once</h3>
-<textarea id="msg" placeholder="e.g. Dear all staff, tomorrow focus on Deposit and Mobile Banking. Let's win! - District Director"></textarea>
+<span class="badge">TOTAL: Deposit 904,285,911 • Accounts 25,008</span>
+<h3>📢 Send Direction / Message to ALL</h3>
+<textarea id="msg" placeholder="Dear all staff, focus on Deposit and Accounts..."></textarea>
 <button onclick="alert('📢 Direction sent to ALL 23 branches!')">SEND DIRECTION TO ALL 📢</button>
-<h3>📊 All Branches Performance</h3>
-<table><tr><th>Branch</th><th>Score</th><th>Status</th></tr>
-<tr><td>JIMMA</td><td>89</td><td class="good">Good</td></tr>
-<tr><td>GAMBELLA</td><td>92</td><td class="good">Excellent</td></tr>
-<tr><td>NEKEMTE</td><td>86</td><td class="good">Good</td></tr>
-<tr><td>ASSOSA</td><td>83</td><td>Good</td></tr>
-<tr><td>AGARO</td><td>78</td><td>Need Support</td></tr>
-<tr><td>BEDELLE</td><td>71</td><td class="weak">Weak - Support Needed</td></tr></table>
-<p style="font-size:13px">+ 17 more branches in full version. Total: 23 Branches, 138 Staff, District Avg 93.4%</p>
+<h3>📊 All 23 Branches - Real 2026/27 Budget</h3>
+<div id="allBranches"></div>
+<button class="btn-gold" onclick="exportExcel()">⬇️ DOWNLOAD FULL DISTRICT REPORT - EXCEL</button>
 <button class="btn-gold" onclick="logout()">Logout</button>
 </div>
 
 <script>
+var DATA={
+"JIMMA":{dep:56900000,sav:44460360,dem:7439640,ifb:5000000,acc:1054,accSav:692,accDem:12,accIfb:350},
+"GAMBELLA":{dep:61900000,sav:52172972,dem:7917640,ifb:1809388,acc:1054,accSav:797,accDem:12,accIfb:245},
+"NEKEMTE":{dep:42975520,sav:35057671,dem:6108460,ifb:1809388,acc:1200,accSav:866,accDem:10,accIfb:324},
+"ASSOSA":{dep:51975520,sav:35006660,dem:6968860,ifb:10000000,acc:1000,accSav:718,accDem:12,accIfb:270},
+"GHIMBI":{dep:41975520,sav:34153271,dem:6012860,ifb:1809388,acc:1200,accSav:868,accDem:8,accIfb:324},
+"ANGER GUTEE":{dep:23975520,sav:21874071,dem:292060,ifb:1809388,acc:900,accSav:653,accDem:4,accIfb:243},
+"BONGA":{dep:41975520,sav:36153271,dem:4012860,ifb:1809388,acc:1000,accSav:868,accDem:12,accIfb:120},
+"NEJO":{dep:28975520,sav:26396071,dem:770060,ifb:1809388,acc:900,accSav:653,accDem:4,accIfb:243},
+"NEWLAND":{dep:41975520,sav:36153271,dem:4012860,ifb:1809388,acc:1000,accSav:802,accDem:8,accIfb:190},
+"ABAJIFAR":{dep:46975520,sav:38484660,dem:4490860,ifb:4000000,acc:1000,accSav:724,accDem:6,accIfb:270},
+"MIZAN TEFERI":{dep:41975520,sav:36153271,dem:4012860,ifb:1809388,acc:1000,accSav:722,accDem:8,accIfb:270},
+"TEPPI":{dep:31975520,sav:23418660,dem:3056860,ifb:5500000,acc:1000,accSav:726,accDem:4,accIfb:270},
+"METU":{dep:38975520,sav:31749460,dem:3726060,ifb:3500000,acc:1000,accSav:786,accDem:4,accIfb:210},
+"BEDELLE":{dep:38975520,sav:31249460,dem:3726060,ifb:4000000,acc:1200,accSav:872,accDem:4,accIfb:324},
+"AGARO":{dep:36975520,sav:27440660,dem:3534860,ifb:6000000,acc:1200,accSav:832,accDem:4,accIfb:364},
+"METTI":{dep:30975520,sav:18014260,dem:2961260,ifb:10000000,acc:900,accSav:653,accDem:4,accIfb:243},
+"AMAN":{dep:31975520,sav:27109271,dem:3056860,ifb:1809388,acc:1200,accSav:872,accDem:4,accIfb:324},
+"HERMATA":{dep:41975520,sav:34462660,dem:4012860,ifb:3500000,acc:1200,accSav:872,accDem:4,accIfb:324},
+"Limmu":{dep:31975520,sav:25418660,dem:1056860,ifb:5500000,acc:1200,accSav:872,accDem:4,accIfb:324},
+"ABAMEGAL":{dep:31975520,sav:25418660,dem:1056860,ifb:5500000,acc:1200,accSav:870,accDem:6,accIfb:324},
+"GESHA":{dep:23975520,sav:21874071,dem:292060,ifb:1809388,acc:1200,accSav:1080,accDem:0,accIfb:120},
+"CHORA":{dep:28975520,sav:21205460,dem:770060,ifb:7000000,acc:1200,accSav:832,accDem:4,accIfb:364},
+"DIMA":{dep:53975520,sav:47006071,dem:5160060,ifb:1809388,acc:1200,accSav:870,accDem:6,accIfb:324}
+};
+function fmt(n){return n.toLocaleString();}
 function login(){
-  var lv=document.getElementById('level').value;
-  var nm=document.getElementById('name').value.trim();
-  var br=document.getElementById('branch').value;
-  var pw=document.getElementById('pw').value.trim();
-  var ok=false;
-  if(lv==='STAFF' && pw==='2121') ok=true;
-  if(lv==='MANAGER' && pw==='1212') ok=true;
-  if(lv==='DIRECTOR' && pw==='2323') ok=true;
+  var lv=document.getElementById('level').value; var nm=document.getElementById('name').value.trim();
+  var br=document.getElementById('branch').value; var pw=document.getElementById('pw').value.trim(); var ok=false;
+  if(lv==='STAFF'&&pw==='2121')ok=true; if(lv==='MANAGER'&&pw==='1212')ok=true; if(lv==='DIRECTOR'&&pw==='2323')ok=true;
   if(!nm){document.getElementById('err').innerText='Please type your Name';return;}
-  if(!ok){document.getElementById('err').innerText='❌ Wrong Password for '+lv+'. Try again.';return;}
+  if(!ok){document.getElementById('err').innerText='❌ Wrong Password for '+lv;return;}
   document.getElementById('loginCard').classList.add('hide');
-  if(lv==='STAFF'){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm.toUpperCase();document.getElementById('sBranch').innerText=br;}
-  if(lv==='MANAGER'){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm.toUpperCase();document.getElementById('mBranch').innerText=br;}
-  if(lv==='DIRECTOR'){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm.toUpperCase();}
+  if(lv==='STAFF'){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm.toUpperCase();document.getElementById('sBranch').innerText=br;
+    var t=DATA[br]; document.getElementById('sTarget').innerHTML='<b>🎯 MY CASCADED TARGET (Branch ÷ 5 Staff):</b><br>Deposit: '+fmt(Math.round(t.dep/5))+' Birr (Branch: '+fmt(t.dep)+')<br>Saving: '+fmt(Math.round(t.sav/5))+' | Demand: '+fmt(Math.round(t.dem/5))+' | IFB: '+fmt(Math.round(t.ifb/5))+'<br>Accounts: '+Math.ceil(t.acc/5)+' (Branch: '+t.acc+')<br>Acc Saving: '+Math.ceil(t.accSav/5)+' | Demand: '+Math.ceil(t.accDem/5)+' | IFB: '+Math.ceil(t.accIfb/5);}
+  if(lv==='MANAGER'){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm.toUpperCase();document.getElementById('mBranch').innerText=br;
+    var t2=DATA[br]; document.getElementById('mTarget').innerHTML='<b>🎯 '+br+' BRANCH TARGET 2026/27:</b><br>Deposit Total: '+fmt(t2.dep)+' | Saving: '+fmt(t2.sav)+' | Demand: '+fmt(t2.dem)+' | IFB: '+fmt(t2.ifb)+'<br>Accounts Total: '+t2.acc+' | Saving: '+t2.accSav+' | Demand: '+t2.accDem+' | IFB: '+t2.accIfb+'<br>Each of 5 Staff: Deposit '+fmt(Math.round(t2.dep/5))+' | Accounts '+Math.ceil(t2.acc/5);}
+  if(lv==='DIRECTOR'){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm.toUpperCase();
+    var h='<table><tr><th>Branch</th><th>Deposit</th><th>Accounts</th><th>Per Staff Dep</th></tr>'; for(var k in DATA){h+='<tr><td>'+k+'</td><td>'+fmt(DATA[k].dep)+'</td><td>'+DATA[k].acc+'</td><td>'+fmt(Math.round(DATA[k].dep/5))+'</td></tr>';} h+='<tr><td><b>TOTAL</b></td><td><b>904,285,911</b></td><td><b>25,008</b></td><td>-</td></tr></table>'; document.getElementById('allBranches').innerHTML=h;}
 }
 function logout(){location.reload();}
+function exportExcel(){
+  var csv='Branch,Deposit_Total,Saving,Demand,IFB,Accounts_Total,Per_Staff_Deposit,Per_Staff_Accounts\n';
+  for(var k in DATA){csv+=k+','+DATA[k].dep+','+DATA[k].sav+','+DATA[k].dem+','+DATA[k].ifb+','+DATA[k].acc+','+Math.round(DATA[k].dep/5)+','+Math.ceil(DATA[k].acc/5)+'\n';}
+  csv+='TOTAL,904285911,730432905,84449733,89403273,25008,,\n';
+  var a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,[STRIPPED] a.download='Bunna_Jimma_2026-27_Report.csv'; a.click(); alert('⬇️ Report Downloaded! Open in Excel!');
+}
 </script>
 </body></html>
