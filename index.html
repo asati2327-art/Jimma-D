@@ -1,67 +1,46 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BUNNA BANK - JIMMA DISTRICT 2026/27</title>
+<title>BUNNA BANK - JIMMA</title>
 <style>
-body{font-family:Arial;background:#7A1A1A;margin:0;color:#333}
-.header{background:#fff;text-align:center;padding:12px;border-bottom:6px solid #C9A227}
-.header img{width:90px;height:90px;object-fit:contain}
-.header h1{color:#7A1A1A;margin:2px;font-size:22px}.header p{color:#7A1A1A;font-weight:bold;margin:4px}
-.card{background:#fff;max-width:680px;margin:14px auto;padding:18px;border-radius:14px;border:3px solid #C9A227}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border:2px solid #7A1A1A;border-radius:10px;font-size:15px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#7A1A1A;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
-.btn-gold{background:#C9A227;color:#7A1A1A}.btn-small{width:auto;padding:8px 14px;font-size:14px;margin:4px}
-table{width:100%;border-collapse:collapse}th{background:#7A1A1A;color:#FFD700;padding:9px;text-align:left}td{padding:9px;border-bottom:1px solid #eee}
-.center{text-align:center}.hide{display:none}
-.badge{display:inline-block;background:#FFF2CC;border:1px solid #C9A227;padding:6px 10px;border-radius:20px;font-weight:bold}
+body{font-family:Arial;background:#7A1A1A;margin:0}
+.header{background:#fff;text-align:center;padding:12px}
+.card{background:#fff;max-width:680px;margin:14px auto;padding:18px;border-radius:14px}
+input,select{width:100%;padding:13px;margin:7px 0;border:2px solid #7A1A1A;border-radius:10px;font-size:15px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#7A1A1A;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold}
+.hide{display:none}.center{text-align:center}
 </style></head>
 <body>
-<div class="header"><img src="logo.png"><h1>BUNNA BANK</h1><p>957 JIMMA DISTRICT-II • 2026/27 FY • Bank of the Visionaries!</p></div>
+<div class="header"><h1>BUNNA BANK</h1><p>957 JIMMA DISTRICT-II • 2026/27 • Total 904,285,911 • 25,008</p></div>
 <div class="card" id="loginCard">
-<h2 class="center">Welcome 👋 Please Login</h2>
-<label>Your Level</label>
-<select id="level"><option value="STAFF">STAFF LEVEL</option><option value="MANAGER">BRANCH MANAGER LEVEL</option><option value="DIRECTOR">DISTRICT DIRECTOR LEVEL</option></select>
-<label>Your Name</label><input id="name" placeholder="e.g. abebe">
-<label>Your Branch</label>
-<select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
-<label>Password</label><input id="pw" type="password" placeholder="Staff 2121 / Manager 1212 / Director 2323">
-<button onclick="login()">LOGIN →</button>
-<p class="center" style="font-size:13px;color:#666">Staff: 2121 • Manager: 1212 • Director: 2323<br>District Total: Deposit 904,285,911 • Accounts 25,008</p>
+<h2 class="center">Welcome Please Login</h2>
+<label>Level</label><select id="level"><option value="STAFF">STAFF</option><option value="MANAGER">MANAGER</option><option value="DIRECTOR">DIRECTOR</option></select>
+<label>Name</label><input id="name" placeholder="e.g. Mohamed">
+<label>Branch</label><select id="branch"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
+<label>Password</label><input id="pw" type="password" placeholder="2121 / 1212 / 2323">
+<button onclick="login()">LOGIN</button>
 <p id="err" class="center" style="color:red"></p>
+<p class="center">Staff 2121 • Manager 1212 • Director 2323</p>
 </div>
-<div class="card hide" id="staffCard">
-<h2>👤 STAFF — <span id="sName"></span> • <span id="sBranch"></span></h2>
-<span class="badge">MY BRANCH ONLY • MY CASCADED TARGET = Branch ÷ 5</span>
-<div id="sTarget" style="background:#FFF2CC;padding:12px;border-radius:10px;margin:10px 0"></div>
-<label>Deposit Actual (Birr)</label><input type="number" placeholder="e.g. 50000">
-<label>Customer Actual (No)</label><input type="number" placeholder="e.g. 10">
-<label>Mobile / Channel Actual</label><input type="number" placeholder="e.g. 5">
-<label>Narration</label><textarea placeholder="What did you do today?"></textarea>
-<button onclick="alert('✅ Sent to Branch Manager!')">SEND TO MANAGER ✅</button>
-<button class="btn-gold" onclick="logout()">Logout</button>
-</div>
-<div class="card hide" id="managerCard">
-<h2>🏢 BRANCH MANAGER — <span id="mName"></span> • <span id="mBranch"></span></h2>
-<span class="badge">MY BRANCH ONLY • 5 STAFF</span>
-<div id="mTarget" style="background:#FFF2CC;padding:12px;border-radius:10px;margin:10px 0"></div>
-<button class="btn-gold" onclick="exportExcel()">⬇️ DOWNLOAD MY BRANCH REPORT - EXCEL</button>
-<button class="btn-gold" onclick="logout()">Logout</button>
-</div>
-<div class="card hide" id="directorCard">
-<h2>👑 DISTRICT DIRECTOR — <span id="dName"></span> • ALL 23 BRANCHES</h2>
-<span class="badge">TOTAL: Deposit 904,285,911 • Accounts 25,008</span>
-<h3>📢 Send Direction / Message to ALL</h3>
-<textarea placeholder="Dear all staff, focus on Deposit and Accounts..."></textarea>
-<button onclick="alert('📢 Direction sent to ALL 23 branches!')">SEND DIRECTION TO ALL 📢</button>
-<h3>📊 All 23 Branches - Real 2026/27 Budget</h3>
-<div id="allBranches"></div>
-<button class="btn-gold" onclick="exportExcel()">⬇️ DOWNLOAD FULL DISTRICT REPORT - EXCEL</button>
-<button class="btn-gold" onclick="logout()">Logout</button>
-</div>
+<div class="card hide" id="staffCard"><h2>STAFF - <span id="sName"></span> - <span id="sBranch"></span></h2><div id="sTarget"></div><button onclick="logout()">Logout</button></div>
+<div class="card hide" id="managerCard"><h2>MANAGER - <span id="mName"></span> - <span id="mBranch"></span></h2><div id="mTarget"></div><button onclick="logout()">Logout</button></div>
+<div class="card hide" id="directorCard"><h2>DIRECTOR - <span id="dName"></span> - ALL 23 BRANCHES</h2><div id="allBranches"></div><button onclick="logout()">Logout</button></div>
 <script>
-var DATA={
-"JIMMA":{dep:56900000,sav:44460360,dem:7439640,ifb:5000000,acc:1054,accSav:692,accDem:12,accIfb:350},
-"GAMBELLA":{dep:61900000,sav:52172972,dem:7917640,ifb:1809388,acc:1054,accSav:797,accDem:12,accIfb:245},
-"NEKEMTE":{dep:42975520,sav:35057671,dem:6108460,ifb:1809388,acc:1200,accSav:866,accDem:10,accIfb:324},
-"ASSOSA":{dep:51975520,sav:35006660,dem:6968860,ifb:10000000,acc:1000,accSav:718,accDem:12,accIfb:270},
-"GHIMBI":{dep:41975520,sav:34153271,dem:6012860,ifb:1809388,acc:1200,accSav:868,accDem:8,accIfb:324},
-"ANGER GUTEE":{dep:23975520,sav:21874071,dem:292060,ifb:1809388,acc:900,accSav:653,acc
+var DATA={"JIMMA":{dep:56900000,acc:1054},"GAMBELLA":{dep:61900000,acc:1054},"NEKEMTE":{dep:42975520,acc:1200},"ASSOSA":{dep:51975520,acc:1000},"GHIMBI":{dep:41975520,acc:1200},"ANGER GUTEE":{dep:23975520,acc:900},"BONGA":{dep:41975520,acc:1000},"NEJO":{dep:28975520,acc:900},"NEWLAND":{dep:41975520,acc:1000},"ABAJIFAR":{dep:46975520,acc:1000},"MIZAN TEFERI":{dep:41975520,acc:1000},"TEPPI":{dep:31975520,acc:1000},"METU":{dep:38975520,acc:1000},"BEDELLE":{dep:38975520,acc:1200},"AGARO":{dep:36975520,acc:1200},"METTI":{dep:30975520,acc:900},"AMAN":{dep:31975520,acc:1200},"HERMATA":{dep:41975520,acc:1200},"Limmu":{dep:31975520,acc:1200},"ABAMEGAL":{dep:31975520,acc:1200},"GESHA":{dep:23975520,acc:1200},"CHORA":{dep:28975520,acc:1200},"DIMA":{dep:53975520,acc:1200}};
+function login(){
+alert("Button Clicked!");
+var lv=document.getElementById('level').value;
+var nm=document.getElementById('name').value;
+var br=document.getElementById('branch').value;
+var pw=document.getElementById('pw').value;
+if(nm===""){document.getElementById('err').innerText="Type Name";return;}
+if(lv==="STAFF"&&pw!=="2121"){document.getElementById('err').innerText="Wrong Password for STAFF - use 2121";return;}
+if(lv==="MANAGER"&&pw!=="1212"){document.getElementById('err').innerText="Wrong Password for MANAGER - use 1212";return;}
+if(lv==="DIRECTOR"&&pw!=="2323"){document.getElementById('err').innerText="Wrong Password for DIRECTOR - use 2323";return;}
+document.getElementById('loginCard').classList.add('hide');
+if(lv==="STAFF"){document.getElementById('staffCard').classList.remove('hide');document.getElementById('sName').innerText=nm;document.getElementById('sBranch').innerText=br;document.getElementById('sTarget').innerHTML="MY TARGET: Deposit "+Math.round(DATA[br].dep/5)+" Birr | Accounts "+Math.ceil(DATA[br].acc/5)+" | Branch Total: "+DATA[br].dep;}
+if(lv==="MANAGER"){document.getElementById('managerCard').classList.remove('hide');document.getElementById('mName').innerText=nm;document.getElementById('mBranch').innerText=br;document.getElementById('mTarget').innerHTML="BRANCH TARGET: Deposit "+DATA[br].dep+" | Accounts "+DATA[br].acc;}
+if(lv==="DIRECTOR"){document.getElementById('directorCard').classList.remove('hide');document.getElementById('dName').innerText=nm;var h="";for(var k in DATA){h+=k+" - "+DATA[k].dep+" - "+DATA[k].acc+"<br>";}document.getElementById('allBranches').innerHTML=h+"TOTAL 904,285,911 - 25,008";}
+}
+function logout(){location.reload();}
+</script>
+</body></html>
