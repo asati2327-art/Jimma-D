@@ -3,77 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jimma District Performance Review</title>
+<title>Bunna Bank - Jimma District</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-body{margin:0;background:#f1f5f9;color:#0f172a}
-header{background:#0f766e;color:#fff;padding:20px}
-header h1{margin:0;font-size:24px}
-header p{margin:5px 0 0;opacity:.9}
-.wrap{padding:16px;max-width:1100px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card small{color:#64748b}
-.card b{font-size:26px;display:block;margin-top:6px}
-.green{color:#15803d}.orange{color:#ea580c}.blue{color:#2563eb}.red{color:#dc2626}
-.box{background:#fff;border-radius:12px;padding:16px;margin-top:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
-th{background:#f8fafc}
-.bar{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-.bar i{display:block;height:100%;background:#0f766e}
-.badge{padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold}
-.good{background:#dcfce7;color:#166534}.warn{background:#fef9c3;color:#854d0e}.bad{background:#fee2e2;color:#991b1b}
-input,select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin-top:8px}
-@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#FFFDF5;color:#1A1A1A}
+.header{background:#4A0E0E;color:white;text-align:center;padding:22px 12px;border-bottom:4px solid #C9A227}
+.header h1{font-size:28px;letter-spacing:2px}
+.header p{color:#FFD97A;font-weight:bold;margin-top:6px}
+.header small{color:white;opacity:.9}
+.kpi{display:flex;gap:10px;padding:14px;flex-wrap:wrap;justify-content:center}
+.card{background:white;border:2px solid #4A0E0E;border-radius:14px;padding:12px;text-align:center;min-width:140px;flex:1}
+.card b{font-size:22px;color:#4A0E0E}
+.card span{font-size:12px;color:#666}
+.roles{display:flex;gap:10px;padding:0 14px;flex-wrap:wrap}
+.role{flex:1;min-width:140px;border-radius:12px;padding:12px;text-align:center;font-weight:bold}
+.r1{background:#4A0E0E;color:white}.r2{background:#C9A227;color:#4A0E0E}.r3{background:#0E6B3A;color:white}
+.role small{font-weight:normal;display:block;margin-top:4px}
+h2{padding:16px 14px 6px;color:#4A0E0E}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:10px 14px}
+.branch{background:white;border:2px solid #4A0E0E;border-radius:12px;padding:10px;text-align:center}
+.branch b{font-size:13px}
+.bar{height:8px;background:#F3E8C8;border-radius:10px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:#0E6B3A}
+.pct{font-weight:bold;color:#0E6B3A}
+.narr{margin:14px;background:white;border:2px solid #4A0E0E;border-radius:12px;padding:14px}
+.narr input,.narr textarea,.narr select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.btn{background:#4A0E0E;color:white;border:none;padding:12px;border-radius:10px;width:100%;font-weight:bold;cursor:pointer}
+.footer{text-align:center;padding:14px;color:#4A0E0E;font-weight:bold;font-size:12px}
 </style>
 </head>
 <body>
-<header>
-<h1>Jimma District Performance Review</h1>
-<p>District Health Performance Dashboard • Oromia, Ethiopia</p>
-</header>
-<div class="wrap">
-<input id="search" placeholder="🔍 Search facility..." onkeyup="filter()">
-<div class="cards">
-<div class="card"><small>Total Facilities</small><b>12</b></div>
-<div class="card"><small>District TOTAL (Real)</small><b class="green">87.4%</b></div>
-<div class="card"><small>OPD Attendance</small><b class="blue">24,580</b></div>
-<div class="card"><small>Facilities Below Target</small><b class="red">3</b></div>
+<div class="header">
+<h1>BUNNA BANK</h1>
+<p>Bank of the Visionaries!</p>
+<small>JIMMA DISTRICT • FINAL VERSION • SAMPLE for Practice</small>
 </div>
 
-<div class="box">
-<h3 style="margin:0">Facility Performance</h3>
-<table>
-<thead><tr><th>Facility</th><th>Performance</th><th>Progress</th><th>Status</th></tr></thead>
-<tbody id="tbody">
-<tr><td>Jimma HC</td><td>94%</td><td><div class="bar"><i style="width:94%"></i></div></td><td><span class="badge good">Excellent</span></td></tr>
-<tr><td>Agaro HC</td><td>91%</td><td><div class="bar"><i style="width:91%"></i></div></td><td><span class="badge good">Excellent</span></td></tr>
-<tr><td>Seka HC</td><td>89%</td><td><div class="bar"><i style="width:89%"></i></div></td><td><span class="badge good">Good</span></td></tr>
-<tr><td>Limu HC</td><td>86%</td><td><div class="bar"><i style="width:86%"></i></div></td><td><span class="badge good">Good</span></td></tr>
-<tr><td>Gera HC</td><td>82%</td><td><div class="bar"><i style="width:82%"></i></div></td><td><span class="badge warn">Average</span></td></tr>
-<tr><td>Mana HC</td><td>78%</td><td><div class="bar"><i style="width:78%"></i></div></td><td><span class="badge warn">Average</span></td></tr>
-<tr><td>District TOTAL (Real)</td><td><b>87.4%</b></td><td><div class="bar"><i style="width:87.4%"></i></div></td><td><span class="badge good">Good</span></td></tr>
-</tbody>
-</table>
+<div class="kpi">
+<div class="card"><b>23</b><br><span>Branches</span></div>
+<div class="card"><b>138</b><br><span>Staff</span></div>
+<div class="card"><b>93.4%</b><br><span>District Avg</span></div>
+<div class="card"><b>21</b><br><span>Approved Today</span></div>
 </div>
 
-<div class="box">
-<h3 style="margin:0">Key Indicators</h3>
-<p>✅ ANC Coverage: <b>92%</b></p>
-<p>✅ Penta 3 Coverage: <b>89%</b></p>
-<p>✅ Institutional Delivery: <b>84%</b></p>
-<p>⚠️ Malaria Cases: <b>312</b> this month</p>
-<p>📊 Data Completeness: <b>98%</b></p>
+<div class="roles">
+<div class="role r1">STAFF<small>Post Daily + Narration</small></div>
+<div class="role r2">BRANCH MANAGER<small>Approve / Reject</small></div>
+<div class="role r3">DISTRICT DIRECTOR<small>View All 23 Branches</small></div>
 </div>
-<p style="text-align:center;color:#64748b;font-size:13px">Jimma District Health Office • Performance Review Dashboard</p>
+<p style="text-align:center;padding:10px;font-weight:bold;color:#4A0E0E">1. Staff posts → 2. Manager approves → 3. Director sees dashboard</p>
+
+<h2>FINAL DASHBOARD — All 23 Branches — Target 100 vs Actual</h2>
+<div class="grid" id="grid"></div>
+
+<div class="narr">
+<h3 style="color:#4A0E0E">Staff Post — With Narration</h3>
+<select id="br"><option>JIMMA</option><option>GAMBELLA</option><option>NEKEMTE</option><option>ASSOSA</option><option>GHIMBI</option><option>ANGER GUTEE</option><option>BONGA</option><option>NEJO</option><option>NEWLAND</option><option>ABAJIFAR</option><option>MIZAN TEFERI</option><option>TEPPI</option><option>METU</option><option>BEDELLE</option><option>AGARO</option><option>METTI</option><option>AMAN</option><option>HERMATA</option><option>Limmu</option><option>ABAMEGAL</option><option>GESHA</option><option>CHORA</option><option>DIMA</option></select>
+<input id="actual" type="number" placeholder="Actual e.g. 89 (Target 100)">
+<textarea id="narrText" rows="3" placeholder='Narration e.g. Today opened 12 accounts, deposit 85/100. Challenge: 2 pending. Tomorrow: follow up.'></textarea>
+<button class="btn" onclick="post()">SEND TO MANAGER FOR APPROVAL</button>
+<p id="msg" style="margin-top:10px;color:#0E6B3A;font-weight:bold"></p>
 </div>
+
+<div class="footer">FINALIZED • Logo Only — Maroon + White + Gold • Ready for Director / Manager / Staff</div>
+
 <script>
-function filter(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('#tbody tr').forEach(r=>{
-r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+const branches=["JIMMA","GAMBELLA","NEKEMTE","ASSOSA","GHIMBI","ANGER GUTEE","BONGA","NEJO","NEWLAND","ABAJIFAR","MIZAN TEFERI","TEPPI","METU","BEDELLE","AGARO","METTI","AMAN","HERMATA","Limmu","ABAMEGAL","GESHA","CHORA","DIMA"];
+const vals=[89,92,95,88,91,93,96,90,87,94,89,92,95,88,91,93,90,94,89,92,95,88,91];
+let html="";
+branches.forEach((b,i)=>{
+  let a=vals[i];
+  html+=`<div class="branch"><b>${b}</b><div class="pct">${a}% • ${a}/100</div><div class="bar"><div class="fill" style="width:${a}%"></div></div><small>${a>=90?"EXCELLENT":"GOOD"}</small></div>`;
 });
+document.getElementById("grid").innerHTML=html;
+function post(){
+  let b=document.getElementById("br").value;
+  let a=document.getElementById("actual").value||"89";
+  let n=document.getElementById("narrText").value||"Daily report posted.";
+  document.getElementById("msg").innerText="✅ "+b+" — "+a+"/100 sent to Manager. Narration: "+n;
+  alert("Sent to Manager for Approval!");
 }
 </script>
 </body>
