@@ -1,1 +1,11 @@
-<meta http-equiv="refresh" content="0; url=/dashboard.html">
+<!DOCTYPE html>
+<html>
+<body>
+Loading Dashboard...
+<script>
+fetch('Html').then(r=>r.text()).then(h=>{
+document.open();document.write(h);document.close();
+}).catch(()=>{window.location.href='/dashboard.html';});
+</script>
+</body>
+</html>
