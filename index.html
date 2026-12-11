@@ -28,4 +28,8 @@ function fixAllNumbers() {
 document.addEventListener('DOMContentLoaded', fixAllNumbers);
 setTimeout(fixAllNumbers, 500);
 setTimeout(fixAllNumbers, 1000);
+</script> <script>
+function withComma(n){if(n==null||n==""||isNaN(n))return"0";return Number(n).toLocaleString('en-US');}
+function fixAll(){document.querySelectorAll('*').forEach(e=>{if(e.children.length==0){let t=e.textContent.trim();if(/^\d+(\.\d+)?$/.test(t)&&Number(t)>=1000){e.textContent=withComma(t);}}});}
+document.addEventListener('DOMContentLoaded',fixAll);setTimeout(fixAll,500);setTimeout(fixAll,1000);
 </script>
