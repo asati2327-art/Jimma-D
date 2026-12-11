@@ -1,50 +1,31 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JIMMA DISTRICT</title>
-<link rel="icon" href="IMG_20261210_085934_932.jpg">
-<link rel="apple-touch-icon" href="IMG_20261210_085934_932.jpg">
-<link rel="manifest" href='data:application/manifest+json,{"name":"JIMMA DISTRICT","short_name":"JIMMA","start_url":".","display":"standalone","background_color":"%234A0E0E","theme_color":"%234A0E0E","icons":[{"src":"IMG_20261210_085934_932.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any maskable"}]}'>
-<meta name="theme-color" content="#4A0E0E">
-<style>body{font-family:Arial;margin:0;background:#f4f4f4}.top{background:#4A0E0E;color:#fff;text-align:center;padding:20px}.top img{width:90px;height:90px;background:#fff;border-radius:50%;padding:8px}.box{background:#fff;margin:10px;padding:12px;border-radius:10px}input,select{width:100%;padding:11px;margin:5px 0;border:1px solid #ccc;border-radius:8px}button{background:#4A0E0E;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#4A0E0E;color:#fff}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kpi div{background:#FFF8E1;padding:10px;border-radius:8px;text-align:center}</style></head>
-<body>
-<div id="login" style="background:#4A0E0E;color:#fff;text-align:center;padding:30px 15px;min-height:100vh">
-<img src="IMG_20261210_085934_932.jpg" style="width:100px;height:100px;background:#fff;border-radius:50%;padding:8px">
-<h2>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h2>
-<select id="level"><option value="district">DISTRICT DIRECTOR</option><option value="director">MANAGER / DIRECTOR</option><option value="branch">BRANCH MANAGER</option><option value="staff">BRANCH STAFF</option></select>
-<input id="pass" type="password" placeholder="Enter Password">
-<input id="loginName" type="text" placeholder="Full Name (Branch Users)" style="display:none">
-<button onclick="login()" style="background:#C9A227;color:#000">LOGIN</button>
-<button onclick="showReg()" style="background:#fff;color:#4A0E0E;margin-top:8px">REGISTER - New Branch User</button>
-<p id="err" style="color:yellow"></p><p style="font-size:12px">District:2323 | Manager:1212</p></div>
-<div id="register" style="display:none;background:#4A0E0E;color:#fff;text-align:center;padding:30px 15px;min-height:100vh">
-<h2>REGISTER</h2><select id="regRole"><option value="branch">Branch Manager</option><option value="staff">Branch Staff</option></select>
-<select id="regBranch"></select><input id="regName" type="text" placeholder="Full Name"><input id="regPass" type="password" placeholder="Create Password"><input id="regPass2" type="password" placeholder="Confirm Password">
-<button onclick="doRegister()" style="background:#C9A227;color:#000">SUBMIT FOR APPROVAL</button>
-<button onclick="showLogin()" style="background:#fff;color:#4A0E0E;margin-top:8px">BACK TO LOGIN</button><p id="regErr" style="color:yellow"></p></div>
-<div id="app" style="display:none">
-<div class="top"><img src="IMG_20261210_085934_932.jpg"><h1>JIMMA DISTRICT<br>DAILY ACTIVITY & PERFORMANCE</h1><p id="who"></p><p id="whoName" style="color:#FFD700"></p></div>
-<div style="display:flex;gap:5px;margin:10px"><button onclick="showTab('dash')" id="tabDash">Dashboard</button><button onclick="showTab('rep')" id="tabRep">Report</button><button onclick="showTab('appr')" id="tabAppr" style="display:none">Approvals</button></div>
-<div id="dash"><div class="box"><h3>KPI - ALL 7 KPIs</h3><div class="kpi"><div>Deposit<br><span id="k_deposit">0</span></div><div>Customer<br><span id="k_customer">0</span></div><div>IFB<br><span id="k_ifb">0</span></div><div>RTGS<br><span id="k_rtgs">0</span></div><div>DFS Disb<br><span id="k_dfsd">0</span></div><div>DFS Coll<br><span id="k_dfsc">0</span></div><div>FCY<br><span id="k_fcy">0</span></div><div>Total<br><span id="k_total">0%</span></div></div></div>
-<div class="box"><h3>Add Record</h3><input id="date" type="date"><select id="branch"></select><select id="kpi"><option>Deposit</option><option>Customer Base</option><option>IFB</option><option>Incoming RTGS</option><option>DFS Disbursement</option><option>DFS Collection</option><option>FCY</option></select><input id="target" type="number" placeholder="Target"><input id="actual" type="number" placeholder="Actual"><input id="accounts" type="number" placeholder="Accounts"><button onclick="add()">SAVE RECORD</button></div></div>
-<div id="rep" style="display:none"><div class="box"><h3><span id="viewTitle">REPORT</span></h3><table><thead><tr><th>Date</th><th>Branch</th><th>KPI</th><th>Target</th><th>Actual</th><th>%</th><th>Acc</th></tr></thead><tbody id="rows"></tbody></table><p id="total" style="font-weight:bold;text-align:center"></p><button onclick="exportCSV()" id="exportBtn">Export Excel</button><button onclick="clearAll()" style="background:#999;margin-top:8px" id="clearBtn">Clear All - Admin Only</button></div></div>
-<div id="appr" style="display:none"><div class="box"><h3>Pending - District Approval</h3><div id="pendingList"></div></div><div class="box"><h3>Approved Users</h3><div id="approvedList"></div></div></div>
-<button onclick="logout()" style="background:#333;margin:10px;width:calc(100% - 20px)">LOGOUT</button></div>
 <script>
-var BRANCHES=["118 - JIMMA","123 - GAMBELLA","142 - NEKEMTE","148 - ASSOSA","149 - GHIMBI","150 - ANGER GUTEE","162 - BONGA","232 - NEJO","234 - GAMBELLA NEW LAND","258 - ABAJIFAR","372 - MIZAN TEFERI","377 - TEPPI","378 - METU","433 - BEDELLE","435 - AGARO","458 - METTI","459 - AMAN","461 - HERMATA","530 - GIBE","538 - LIMMU","558 - ABAMEGAL","563 - GESHA","576 - CHORA","578 - DIMA"];
-var ROLE='';var CUR=null;var data=JSON.parse(localStorage.getItem('jimma_all')||'[]');var users=JSON.parse(localStorage.getItem('jimma_users')||'[]');
-function fillBranches(){var o='';for(var i=0;i<BRANCHES.length;i++){o+='<option>'+BRANCHES[i]+'</option>';}document.getElementById('regBranch').innerHTML=o;document.getElementById('branch').innerHTML=o;}fillBranches();
-document.getElementById('level').addEventListener('change',function(){var v=this.value;document.getElementById('loginName').style.display=(v==='branch'||v==='staff')?'block':'none';});
-function showReg(){document.getElementById('login').style.display='none';document.getElementById('register').style.display='block';}
-function showLogin(){document.getElementById('register').style.display='none';document.getElementById('login').style.display='block';}
-function doRegister(){var role=document.getElementById('regRole').value;var br=document.getElementById('regBranch').value;var nm=document.getElementById('regName').value.trim();var p=document.getElementById('regPass').value.trim();var p2=document.getElementById('regPass2').value.trim();if(!nm||!p){document.getElementById('regErr').innerText='Fill Name + Password!';return;}if(p!==p2){document.getElementById('regErr').innerText='Passwords do not match!';return;}users.push({name:nm,role:role,branch:br,pass:p,status:'pending'});localStorage.setItem('jimma_users',JSON.stringify(users));document.getElementById('regErr').innerText='Sent! Wait for District Approval!';}
-function login(){var l=document.getElementById('level').value;var p=document.getElementById('pass').value.trim();var nm=document.getElementById('loginName').value.trim();var pw={district:'2323',director:'1212'};if(l==='district'||l==='director'){if(p!==pw[l]){document.getElementById('err').innerText='Wrong Password! District:2323 Manager:1212';return;}CUR={name:l==='district'?'District Director':'Manager',role:l,branch:'ALL'};}else{var u=null;for(var i=0;i<users.length;i++){if(users[i].name.toLowerCase()===nm.toLowerCase()&&users[i].role===l){u=users[i];}}if(!u){document.getElementById('err').innerText='Not Registered! Click REGISTER!';return;}if(u.status!=='approved'){document.getElementById('err').innerText='Waiting for Approval!';return;}if(u.pass!==p){document.getElementById('err').innerText='Wrong Password!';return;}CUR=u;}ROLE=l;document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';document.getElementById('who').innerText=CUR.role.toUpperCase()+' LEVEL';document.getElementById('whoName').innerText=CUR.name+' - '+(CUR.branch==='ALL'?'ALL BRANCHES':CUR.branch);if(CUR.branch!=='ALL'){document.getElementById('branch').value=CUR.branch;document.getElementById('branch').disabled=true;}var isAdmin=(l==='district'||l==='director');document.getElementById('tabAppr').style.display=isAdmin?'block':'none';document.getElementById('exportBtn').style.display=(l==='staff')?'none':'block';document.getElementById('clearBtn').style.display=isAdmin?'block':'none';showTab('dash');render();renderApproval();}
-function showTab(t){document.getElementById('dash').style.display=t==='dash'?'block':'none';document.getElementById('rep').style.display=t==='rep'?'block':'none';document.getElementById('appr').style.display=t==='appr'?'block':'none';}
-function render(){var rows=data;if(CUR&&CUR.branch!=='ALL'){rows=[];for(var i=0;i<data.length;i++){if(data[i].branch===CUR.branch){rows.push(data[i]);}}}var tT=0,tA=0,tAcc=0;var s={Deposit:0,'Customer Base':0,IFB:0,'Incoming RTGS':0,'DFS Disbursement':0,'DFS Collection':0,FCY:0};for(var j=0;j<rows.length;j++){var r=rows[j];tT+=+r.target;tA+=+r.actual;tAcc+=+r.accounts;if(s[r.kpi]!==undefined){s[r.kpi]+= +r.actual;}}var html='';for(var k=0;k<rows.length;k++){var rr=rows[k];var pp=rr.target?Math.round(rr.actual/rr.target*100):0;html+='<tr><td>'+rr.date+'</td><td>'+rr.branch+'</td><td>'+rr.kpi+'</td><td>'+rr.target+'</td><td>'+rr.actual+'</td><td>'+pp+'%</td><td>'+rr.accounts+'</td></tr>';}document.getElementById('rows').innerHTML=html;document.getElementById('total').innerText='Total Target '+tT+' | Actual '+tA+' | '+(tT?Math.round(tA/tT*100):0)+'% | Accounts '+tAcc;document.getElementById('viewTitle').innerText=(CUR&&CUR.branch==='ALL')?'DISTRICT REPORT - ALL':'BRANCH REPORT - '+CUR.branch;document.getElementById('k_deposit').innerText=s['Deposit'];document.getElementById('k_customer').innerText=tAcc;document.getElementById('k_ifb').innerText=s['IFB'];document.getElementById('k_rtgs').innerText=s['Incoming RTGS'];document.getElementById('k_dfsd').innerText=s['DFS Disbursement'];document.getElementById('k_dfsc').innerText=s['DFS Collection'];document.getElementById('k_fcy').innerText=s['FCY'];document.getElementById('k_total').innerText=(tT?Math.round(tA/tT*100):0)+'%';}
-function add(){var r={date:document.getElementById('date').value,branch:document.getElementById('branch').value,kpi:document.getElementById('kpi').value,target:document.getElementById('target').value||0,actual:document.getElementById('actual').value||0,accounts:document.getElementById('accounts').value||0};if(!r.date){alert('Add Date');return;}data.push(r);localStorage.setItem('jimma_all',JSON.stringify(data));render();alert('Saved!');}
-function exportCSV(){if(ROLE==='staff'){alert('Staff cannot Export');return;}var csv='Date,Branch,KPI,Target,Actual,Accounts\n';for(var i=0;i<data.length;i++){var r=data[i];csv+=r.date+','+r.branch+','+r.kpi+','+r.target+','+r.actual+','+r.accounts+'\n';}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='JIMMA_REPORT.csv';a.click();}
-function clearAll(){if(!(ROLE==='district'||ROLE==='director')){alert('Admin Only!');return;}if(confirm('Clear all?')){data=[];localStorage.removeItem('jimma_all');render();}}
-function renderApproval(){var pend='';var appr='';for(var i=0;i<users.length;i++){var u=users[i];if(u.status==='pending'){pend+='<div style="border:1px solid #ddd;padding:8px;margin:5px;text-align:left"><b>'+u.name+'</b><br>'+u.role+' - '+u.branch+'<br><button onclick="approve('+i+')" style="background:green;margin-top:5px">APPROVE</button><button onclick="reject('+i+')" style="background:red;margin-top:5px">REJECT</button></div>';}else{appr+='<div style="text-align:left;padding:5px">YES '+u.name+' - '+u.role+' - '+u.branch+'</div>';}}document.getElementById('pendingList').innerHTML=pend||'No pending';document.getElementById('approvedList').innerHTML=appr||'No approved yet';}
-function approve(i){users[i].status='approved';localStorage.setItem('jimma_users',JSON.stringify(users));renderApproval();alert('Approved '+users[i].name);}
-function reject(i){if(confirm('Reject?')){users.splice(i,1);localStorage.setItem('jimma_users',JSON.stringify(users));renderApproval();}}
-function logout(){location.reload();}
-document.getElementById('date').valueAsDate=new Date();
-</script></body></html>
+// === ALL IN ALL - ALL NUMBER + MATH RULES ===
+function withComma(num) {
+  if (num == null || num == "" || isNaN(num)) return "0";
+  return Number(num).toLocaleString('en-US');
+}
+
+function formatPercent(actual, target) {
+  if (!target || target == 0) return "0%";
+  return Math.round((actual / target) * 100) + "%";
+}
+
+// AUTO FIX - Fix ALL numbers on page automatically
+function fixAllNumbers() {
+  document.querySelectorAll('*').forEach(el => {
+    // Only fix elements with no children (just text)
+    if (el.children.length === 0) {
+      let text = el.textContent.trim();
+      // If it's only a number like 2057658 or 30000
+      if (/^\d+(\.\d+)?$/.test(text) && Number(text) >= 1000) {
+        el.textContent = withComma(text);
+      }
+    }
+  });
+}
+
+// Run when page opens
+document.addEventListener('DOMContentLoaded', fixAllNumbers);
+setTimeout(fixAllNumbers, 500);
+setTimeout(fixAllNumbers, 1000);
+</script>
