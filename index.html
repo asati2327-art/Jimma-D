@@ -25,7 +25,7 @@
 <div id="appr" style="display:none"><div class="box"><h3>Pending - District Approval</h3><div id="pendingList"></div></div><div class="box"><h3>Approved Users</h3><div id="approvedList"></div></div></div>
 <button onclick="logout()" style="background:#333;margin:10px;width:calc(100% - 20px)">LOGOUT</button></div>
 <script>
-var BRANCHES=["Jimma Branch","Agaro Branch","Bedele Branch","Limmu Genet Branch","Limmu Sakka Branch","Seka Chekorsa Branch","Gomma Branch","Mana Branch","Kersa Branch","Dedo Branch","Omo Nada Branch","Tiro Afeta Branch","Shebe Branch","Chora Botor Branch","Nono Benja Branch","Setema Branch","Sigmo Branch","Gera Branch","Yebu Branch","Bacho Branch","Jimma City Branch","Dedo 2 Branch","Gomma 2 Branch"];
+var BRANCHES=["118 - JIMMA","123 - GAMBELLA","142 - NEKEMTE","148 - ASSOSA","149 - GHIMBI","150 - ANGER GUTEE","162 - BONGA","232 - NEJO","234 - GAMBELLA NEW LAND","258 - ABAJIFAR","372 - MIZAN TEFERI","377 - TEPPI","378 - METU","433 - BEDELLE","435 - AGARO","458 - METTI","459 - AMAN","461 - HERMATA","530 - GIBE","538 - LIMMU","558 - ABAMEGAL","563 - GESHA","576 - CHORA","578 - DIMA"];
 var ROLE='';var CUR=null;var data=JSON.parse(localStorage.getItem('jimma_all')||'[]');var users=JSON.parse(localStorage.getItem('jimma_users')||'[]');
 function fillBranches(){var o='';for(var i=0;i<BRANCHES.length;i++){o+='<option>'+BRANCHES[i]+'</option>';}document.getElementById('regBranch').innerHTML=o;document.getElementById('branch').innerHTML=o;}fillBranches();
 document.getElementById('level').addEventListener('change',function(){var v=this.value;document.getElementById('loginName').style.display=(v==='branch'||v==='staff')?'block':'none';});
